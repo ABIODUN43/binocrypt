@@ -8,6 +8,7 @@ import numpy as np
 from .market_data import market_data
 from .features import FeatureEngine
 from .signal_guard import signal_guard
+from ..core.price_precision import round_price, format_price
 
 class ReversalIntelligenceEngine:
     """
@@ -123,16 +124,16 @@ class ReversalIntelligenceEngine:
                 "relative_strength": features["rs_score"]
             },
             "features_summary": {
-                "atr_14": round(features["atr_14"], 4),
+                "atr_14": round_price(features["atr_14"], current_price),
                 "atr_pct": round((features["atr_14"] / current_price) * 100.0, 2),
                 "dd_from_24h_high_pct": round(features["dd_norm_24h_pct"], 2),
                 "dd_from_72h_high_pct": round(features["dd_norm_72h_pct"], 2),
                 "rsi_14": round(features["rsi_14"], 1),
                 "causal_rsi_divergence": bool(features["causal_rsi_divergence"]),
                 "bars_since_pivot_low": features["bars_since_pivot_low"],
-                "causal_pivot_low": round(features["causal_pivot_low"], 4),
+                "causal_pivot_low": round_price(features["causal_pivot_low"], current_price),
                 "higher_lows_count": features["higher_lows_count"],
-                "ema20_1h": round(features["ema_20"], 4),
+                "ema20_1h": round_price(features["ema_20"], current_price),
                 "dist_to_ema20_pct": round(features["dist_to_ema20_pct"], 2),
                 "volume_exhaustion_ratio": round(features["volume_exhaustion_ratio"], 2),
                 "btc_regime": features["btc_regime"]
@@ -423,7 +424,7 @@ class ReversalIntelligenceEngine:
                 "stage": 1,
                 "description": "Price broke below the provisional pivot floor. Downside liquidation resumed.",
                 "reasons": [
-                    f"Current price (${current_p:.4f}) dropped below causal pivot low (${pivot_low:.4f})",
+                    f"Current price (${format_price(current_p)}) dropped below causal pivot low (${format_price(pivot_low, current_p)})",
                     "Stop-loss / structural invalidation triggered",
                     "Do not enter; wait for next stabilization cycle"
                 ]
@@ -446,7 +447,7 @@ class ReversalIntelligenceEngine:
 
         # Check Base Forming
         if f["bars_since_pivot_low"] >= 3 and f["compression_ratio"] < 0.65:
-            reasons.append(f"Causal swing low at ${pivot_low:.4f} held for {f['bars_since_pivot_low']} consecutive bars")
+            reasons.append(f"Causal swing low at ${format_price(pivot_low, current_p)} held for {f['bars_since_pivot_low']} consecutive bars")
             reasons.append(f"Range compressed to {f['compression_ratio']:.2f}x of 24h baseline (volatility contraction)")
             if f["higher_lows_count"] >= 1:
                 reasons.append(f"{f['higher_lows_count']} consecutive micro higher-lows detected")
@@ -501,14 +502,14 @@ class ReversalIntelligenceEngine:
 
         # Potential floor is the confirmed pivot low or an ATR buffer below current if declining
         if f["bars_since_pivot_low"] >= 2:
-            potential_floor = pivot
-            exhaustion_upper = round(pivot + (atr * 0.8), 4)
+            potential_floor = round_price(pivot, current_price)
+            exhaustion_upper = round_price(pivot + (atr * 0.8), current_price)
         else:
-            potential_floor = round(current_price - (atr * 1.5), 4)
-            exhaustion_upper = round(current_price + (atr * 0.5), 4)
+            potential_floor = round_price(current_price - (atr * 1.5), current_price)
+            exhaustion_upper = round_price(current_price + (atr * 0.5), current_price)
 
         # Invalidation price: exactly 0.5% below pivot floor
-        invalidation = round(potential_floor * 0.995, 4)
+        invalidation = round_price(potential_floor * 0.995, current_price)
         dist_to_floor = round(((current_price - potential_floor) / current_price) * 100.0, 2)
         dist_to_invalidation = round(((current_price - invalidation) / current_price) * 100.0, 2)
 
@@ -518,9 +519,9 @@ class ReversalIntelligenceEngine:
             "invalidation_price": invalidation,
             "dist_to_floor_pct": dist_to_floor,
             "dist_to_invalidation_pct": dist_to_invalidation,
-            "zone_width_pct": round(((exhaustion_upper - potential_floor) / potential_floor) * 100.0, 2),
+            "zone_width_pct": round(((exhaustion_upper - potential_floor) / (potential_floor + 1e-12)) * 100.0, 2),
             "zone_status": "CONFIRMED_FLOOR" if state_info["stage"] >= 3 else "ESTIMATING_ENVELOPE",
-            "bottom_zone_summary": f"${potential_floor:.4f} - ${exhaustion_upper:.4f}"
+            "bottom_zone_summary": f"${format_price(potential_floor, current_price)} - ${format_price(exhaustion_upper, current_price)}"
         }
 
     def _calculate_triple_barrier_targets(
@@ -545,18 +546,18 @@ class ReversalIntelligenceEngine:
         p_c = round(min(74.0, max(15.0, p_a - 7.0)), 1) # 7-day structural turn
 
         # Config A (Primary Swing: +6.0% / -3.0% / 72h)
-        tp_a = round(current_price * 1.060, 4)
-        sl_a = round(current_price * 0.970, 4)
+        tp_a = round_price(current_price * 1.060, current_price)
+        sl_a = round_price(current_price * 0.970, current_price)
         ev_a = round((p_a / 100.0 * 6.0) - ((100.0 - p_a) / 100.0 * 3.0) - 0.40, 2)
 
         # Config B (Relief Bounce: +3.5% / -2.0% / 24h)
-        tp_b = round(current_price * 1.035, 4)
-        sl_b = round(current_price * 0.980, 4)
+        tp_b = round_price(current_price * 1.035, current_price)
+        sl_b = round_price(current_price * 0.980, current_price)
         ev_b = round((p_b / 100.0 * 3.5) - ((100.0 - p_b) / 100.0 * 2.0) - 0.40, 2)
 
         # Config C (Structural Turn: +10.0% / -4.5% / 168h)
-        tp_c = round(current_price * 1.100, 4)
-        sl_c = round(current_price * 0.955, 4)
+        tp_c = round_price(current_price * 1.100, current_price)
+        sl_c = round_price(current_price * 0.955, current_price)
         ev_c = round((p_c / 100.0 * 10.0) - ((100.0 - p_c) / 100.0 * 4.5) - 0.40, 2)
 
         return {
@@ -618,19 +619,19 @@ class ReversalIntelligenceEngine:
         stop_dist_pct = round((risk_dist / current_price) * 100.0, 2)
 
         # TP targets
-        tp1 = round(current_price + (risk_dist * 1.8), 4)
-        tp2 = round(current_price + (risk_dist * 3.0), 4)
-        rr = round((tp1 - current_price) / (risk_dist + 1e-9), 2)
+        tp1 = round_price(current_price + (risk_dist * 1.8), current_price)
+        tp2 = round_price(current_price + (risk_dist * 3.0), current_price)
+        rr = round((tp1 - current_price) / (risk_dist + 1e-12), 2)
 
         if stage == 4:
             action = "READY_TO_EXECUTE"
             rec = "Confirmed structural reversal. Risk-controlled long spot entry authorized."
         elif stage == 3:
             action = "PREPARE_LIMIT_WATCH"
-            rec = f"Base forming above ${floor:.4f}. Wait for 1H candle close above EMA20 (${f['ema_20']:.4f}) before entry."
+            rec = f"Base forming above ${format_price(floor, current_price)}. Wait for 1H candle close above EMA20 (${format_price(f['ema_20'], current_price)}) before entry."
         elif stage == 2:
             action = "MONITOR_EXHAUSTION"
-            rec = f"Exhaustion detected. Do NOT enter yet; watch for stabilization pivot above ${bottom_zone['potential_bottom_low']:.4f}."
+            rec = f"Exhaustion detected. Do NOT enter yet; watch for stabilization pivot above ${format_price(bottom_zone['potential_bottom_low'], current_price)}."
         else:
             action = "STAND_ASIDE"
             rec = "No structural confirmation. Capital protection active; stand aside."
@@ -638,8 +639,8 @@ class ReversalIntelligenceEngine:
         return {
             "status": action,
             "action_recommendation": rec,
-            "entry_zone_min": round(current_price * 0.997, 4),
-            "entry_zone_max": round(current_price * 1.003, 4),
+            "entry_zone_min": round_price(current_price * 0.997, current_price),
+            "entry_zone_max": round_price(current_price * 1.003, current_price),
             "stop_loss_price": stop_loss,
             "stop_distance_pct": stop_dist_pct,
             "tp1_price": tp1,
@@ -665,29 +666,29 @@ class ReversalIntelligenceEngine:
             "exhaustion_score": 65,
             "stabilization_score": 40,
             "bottom_zone": {
-                "potential_bottom_low": round(p * 0.97, 4),
-                "potential_bottom_high": round(p * 1.01, 4),
-                "invalidation_price": round(p * 0.965, 4),
+                "potential_bottom_low": round_price(p * 0.97, p),
+                "potential_bottom_high": round_price(p * 1.01, p),
+                "invalidation_price": round_price(p * 0.965, p),
                 "dist_to_floor_pct": 3.0,
                 "dist_to_invalidation_pct": 3.5,
                 "zone_width_pct": 4.1,
                 "zone_status": "ESTIMATING_ENVELOPE",
-                "bottom_zone_summary": f"${p*0.97:.4f} - ${p*1.01:.4f}"
+                "bottom_zone_summary": f"${format_price(p*0.97, p)} - ${format_price(p*1.01, p)}"
             },
             "triple_barriers": {
-                "config_a": {"name": "Config A — Primary Swing", "horizon_label": "3 Days", "upside_target_pct": 6.0, "downside_stop_pct": 3.0, "target_price": round(p*1.06, 4), "stop_price": round(p*0.97, 4), "risk_reward_ratio": 2.0, "win_probability_pct": 58.0, "net_expectancy_pct": 1.82, "is_primary": True},
-                "config_b": {"name": "Config B — Relief Bounce", "horizon_label": "24h", "upside_target_pct": 3.5, "downside_stop_pct": 2.0, "target_price": round(p*1.035, 4), "stop_price": round(p*0.98, 4), "risk_reward_ratio": 1.75, "win_probability_pct": 64.0, "net_expectancy_pct": 1.12, "is_primary": False},
-                "config_c": {"name": "Config C — Structural Turn", "horizon_label": "7 Days", "upside_target_pct": 10.0, "downside_stop_pct": 4.5, "target_price": round(p*1.10, 4), "stop_price": round(p*0.955, 4), "risk_reward_ratio": 2.22, "win_probability_pct": 51.0, "net_expectancy_pct": 2.45, "is_primary": False}
+                "config_a": {"name": "Config A — Primary Swing", "horizon_label": "3 Days", "upside_target_pct": 6.0, "downside_stop_pct": 3.0, "target_price": round_price(p*1.06, p), "stop_price": round_price(p*0.97, p), "risk_reward_ratio": 2.0, "win_probability_pct": 58.0, "net_expectancy_pct": 1.82, "is_primary": True},
+                "config_b": {"name": "Config B — Relief Bounce", "horizon_label": "24h", "upside_target_pct": 3.5, "downside_stop_pct": 2.0, "target_price": round_price(p*1.035, p), "stop_price": round_price(p*0.98, p), "risk_reward_ratio": 1.75, "win_probability_pct": 64.0, "net_expectancy_pct": 1.12, "is_primary": False},
+                "config_c": {"name": "Config C — Structural Turn", "horizon_label": "7 Days", "upside_target_pct": 10.0, "downside_stop_pct": 4.5, "target_price": round_price(p*1.10, p), "stop_price": round_price(p*0.955, p), "risk_reward_ratio": 2.22, "win_probability_pct": 51.0, "net_expectancy_pct": 2.45, "is_primary": False}
             },
             "execution_setup": {
                 "status": "MONITOR_EXHAUSTION",
                 "action_recommendation": "Exhaustion monitoring active. Stand aside until structural confirmation.",
-                "entry_zone_min": round(p * 0.997, 4),
-                "entry_zone_max": round(p * 1.003, 4),
-                "stop_loss_price": round(p * 0.965, 4),
+                "entry_zone_min": round_price(p * 0.997, p),
+                "entry_zone_max": round_price(p * 1.003, p),
+                "stop_loss_price": round_price(p * 0.965, p),
                 "stop_distance_pct": 3.5,
-                "tp1_price": round(p * 1.06, 4),
-                "tp2_price": round(p * 1.10, 4),
+                "tp1_price": round_price(p * 1.06, p),
+                "tp2_price": round_price(p * 1.10, p),
                 "risk_reward_ratio": 1.8,
                 "can_execute": False
             },
@@ -696,10 +697,10 @@ class ReversalIntelligenceEngine:
                 "base_compression": 50, "resistance_proximity": 45, "relative_strength": 50
             },
             "features_summary": {
-                "atr_14": round(p * 0.025, 4), "atr_pct": 2.5, "dd_from_24h_high_pct": 4.2,
+                "atr_14": round_price(p * 0.025, p), "atr_pct": 2.5, "dd_from_24h_high_pct": 4.2,
                 "dd_from_72h_high_pct": 8.5, "rsi_14": 34.5, "causal_rsi_divergence": True,
-                "bars_since_pivot_low": 4, "causal_pivot_low": round(p * 0.97, 4),
-                "higher_lows_count": 1, "ema20_1h": round(p * 1.01, 4), "dist_to_ema20_pct": -1.0,
+                "bars_since_pivot_low": 4, "causal_pivot_low": round_price(p * 0.97, p),
+                "higher_lows_count": 1, "ema20_1h": round_price(p * 1.01, p), "dist_to_ema20_pct": -1.0,
                 "volume_exhaustion_ratio": 0.75, "btc_regime": "NEUTRAL"
             },
             "research_governance": {

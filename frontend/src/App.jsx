@@ -19,17 +19,19 @@ import QuantResearchLabView from './components/QuantResearchLabView';
 import ResearchGraveyardView from './components/ResearchGraveyardView';
 
 import { api } from './services/api';
+import { formatPrice, getPriceDecimals } from './utils/formatters';
 import { RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 // Helper to immediately create trade setup from opportunity (0ms instant response)
 function createSetupFromOpportunity(opp) {
   if (!opp) return null;
   const current_price = opp.price || 1.0;
+  const calcDecimals = Math.min(12, getPriceDecimals(current_price) + 2);
   const stop_distance_pct = 2.5; // calibrated 2.5% structural stop
-  const stop_loss = Number((current_price * (1 - stop_distance_pct / 100)).toFixed(current_price < 1 ? 4 : 2));
+  const stop_loss = Number((current_price * (1 - stop_distance_pct / 100)).toFixed(calcDecimals));
   const risk_dist = current_price - stop_loss;
-  const tp1 = Number((current_price + (risk_dist * 1.8)).toFixed(current_price < 1 ? 4 : 2));
-  const tp2 = Number((current_price + (risk_dist * 3.0)).toFixed(current_price < 1 ? 4 : 2));
+  const tp1 = Number((current_price + (risk_dist * 1.8)).toFixed(calcDecimals));
+  const tp2 = Number((current_price + (risk_dist * 3.0)).toFixed(calcDecimals));
 
   return {
     symbol: opp.symbol,
@@ -37,15 +39,15 @@ function createSetupFromOpportunity(opp) {
     signal_state: opp.total_score >= 80 ? "READY" : "SETUP_FORMING",
     score: opp.total_score,
     grade: opp.grade,
-    entry_zone_min: Number((current_price * 0.997).toFixed(current_price < 1 ? 4 : 2)),
-    entry_zone_max: Number((current_price * 1.002).toFixed(current_price < 1 ? 4 : 2)),
+    entry_zone_min: Number((current_price * 0.997).toFixed(calcDecimals)),
+    entry_zone_max: Number((current_price * 1.002).toFixed(calcDecimals)),
     current_price: current_price,
     stop_loss: stop_loss,
     tp1: tp1,
     tp2: tp2,
     risk_reward: 1.81,
     stop_distance_pct: stop_distance_pct,
-    invalidation: `1H candle close below $${stop_loss < 1 ? stop_loss.toFixed(4) : stop_loss.toFixed(2)} (${stop_distance_pct}% from entry)`,
+    invalidation: `1H candle close below $${formatPrice(stop_loss, current_price)} (${stop_distance_pct}% from entry)`,
     setup_name: opp.total_score >= 80 ? "High-Confluence Trend Continuation" : "Momentum Breakout & Pullback",
     confidence_pct: Math.round((opp.win_probability || 0.72) * 100),
     rationale_bullets: [

@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatPrice } from '../utils/formatters';
 import { Calendar, TrendingUp, TrendingDown, Minus, Info, ShieldCheck } from 'lucide-react';
 
 export default function MultiHorizonForecastTable({ forecasts, currentPrice }) {
@@ -93,17 +94,17 @@ export default function MultiHorizonForecastTable({ forecasts, currentPrice }) {
 
                   {/* Bear Case Price */}
                   <td className="py-3 px-3 text-rose-400/90 font-mono">
-                    ${f.bear_case_price < 1 ? f.bear_case_price.toFixed(4) : f.bear_case_price.toFixed(2)}
+                    ${formatPrice(f.bear_case_price, currentPrice)}
                   </td>
 
                   {/* Base Case Price */}
                   <td className="py-3 px-3 text-cyan-300 font-bold font-mono">
-                    ${f.base_case_price < 1 ? f.base_case_price.toFixed(4) : f.base_case_price.toFixed(2)}
+                    ${formatPrice(f.base_case_price, currentPrice)}
                   </td>
 
                   {/* Bull Case Price */}
                   <td className="py-3 px-3 text-emerald-400/90 font-mono">
-                    ${f.bull_case_price < 1 ? f.bull_case_price.toFixed(4) : f.bull_case_price.toFixed(2)}
+                    ${formatPrice(f.bull_case_price, currentPrice)}
                   </td>
 
                   {/* Confidence */}

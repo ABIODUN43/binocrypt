@@ -6,6 +6,7 @@ from typing import Dict, Any, List, Optional
 import aiosqlite
 
 from ..core.config import settings
+from ..core.price_precision import format_price, signal_price_key
 from .market_data import market_data
 from .paper_trader import paper_trader
 from ..models.schemas import PaperOrderRequest
@@ -37,8 +38,7 @@ class SignalLifecycleGuard:
     def construct_signal_id(self, symbol: str, confirmation_candle_time: int, floor_price: float) -> str:
         """Constructs a deterministic, persistent identity for a confirmed reversal setup."""
         clean_sym = symbol.upper().replace("/", "").replace("-", "")
-        # Floor normalized to 4 decimals integer
-        floor_int = int(round(floor_price * 10000))
+        floor_int = signal_price_key(floor_price)
         return f"SIG-BR007-{clean_sym}-{confirmation_candle_time}-{floor_int}"
 
     async def evaluate_signal_lifecycle(
@@ -183,7 +183,7 @@ class SignalLifecycleGuard:
                 "lifecycle_color": "rose",
                 "is_actionable": False,
                 "can_execute": False,
-                "eligibility_reason": f"Price (${current_price:.4f}) dropped below structural invalidation stop (${invalidation_price:.4f}). Reversal setup failed.",
+                "eligibility_reason": f"Price (${format_price(current_price)}) dropped below structural invalidation stop (${format_price(invalidation_price, current_price)}). Reversal setup failed.",
                 "action_recommendation": "Setup invalidated. Do NOT enter.",
                 "feed_source": feed_meta.get("source", "BINANCE"),
                 "feed_freshness_seconds": feed_meta.get("age_seconds", 0.0),
@@ -205,7 +205,7 @@ class SignalLifecycleGuard:
                 "lifecycle_color": "rose",
                 "is_actionable": False,
                 "can_execute": False,
-                "eligibility_reason": f"Missed Entry: Price (${current_price:.4f}) has already reached or exceeded TP1 target (${tp1_price:.4f}). Do NOT chase into resistance.",
+                "eligibility_reason": f"Missed Entry: Price (${format_price(current_price)}) has already reached or exceeded TP1 target (${format_price(tp1_price, current_price)}). Do NOT chase into resistance.",
                 "action_recommendation": "Target reached before entry. Opportunity is closed.",
                 "feed_source": feed_meta.get("source", "BINANCE"),
                 "feed_freshness_seconds": feed_meta.get("age_seconds", 0.0),
@@ -222,7 +222,7 @@ class SignalLifecycleGuard:
             state = "MISSED_ENTRY"
             live_risk = current_price - invalidation_price
             live_reward = tp1_price - current_price
-            live_rr = round(live_reward / (live_risk + 1e-9), 2)
+            live_rr = round(live_reward / (live_risk + 1e-12), 2)
             
             evaluated = {
                 "signal_id": signal_id,
@@ -231,7 +231,7 @@ class SignalLifecycleGuard:
                 "lifecycle_color": "amber",
                 "is_actionable": False,
                 "can_execute": False,
-                "eligibility_reason": f"Price (${current_price:.4f}) is above acceptable entry zone (${entry_zone_min:.4f}–${entry_zone_max:.4f}). Entering now would chase with adverse risk.",
+                "eligibility_reason": f"Price (${format_price(current_price)}) is above acceptable entry zone (${format_price(entry_zone_min, current_price)}–${format_price(entry_zone_max, current_price)}). Entering now would chase with adverse risk.",
                 "action_recommendation": "Waiting for a pullback into the entry zone or next base.",
                 "feed_source": feed_meta.get("source", "BINANCE"),
                 "feed_freshness_seconds": feed_meta.get("age_seconds", 0.0),
@@ -269,7 +269,7 @@ class SignalLifecycleGuard:
         # Check G: Risk / Reward Degradation Check
         live_risk = current_price - invalidation_price
         live_reward = tp1_price - current_price
-        live_rr = round(live_reward / (live_risk + 1e-9), 2)
+        live_rr = round(live_reward / (live_risk + 1e-12), 2)
         
         if live_rr < 1.30 or live_risk <= 0:
             state = "REJECTED_RISK"
@@ -301,7 +301,7 @@ class SignalLifecycleGuard:
             "lifecycle_color": "emerald",
             "is_actionable": True,
             "can_execute": True,
-            "eligibility_reason": f"Confirmed reversal within valid entry zone (${entry_zone_min:.4f}–${entry_zone_max:.4f}) with 1:{live_rr:.2f} R:R to TP1 (${tp1_price:.4f}).",
+            "eligibility_reason": f"Confirmed reversal within valid entry zone (${format_price(entry_zone_min, current_price)}–${format_price(entry_zone_max, current_price)}) with 1:{live_rr:.2f} R:R to TP1 (${format_price(tp1_price, current_price)}).",
             "action_recommendation": "All pre-flight checks passed. Risk-controlled spot entry authorized.",
             "feed_source": feed_meta.get("source", "BINANCE"),
             "feed_freshness_seconds": feed_meta.get("age_seconds", 0.0),
@@ -361,17 +361,17 @@ class SignalLifecycleGuard:
 
             # Check invalidation
             if live_price <= sig["invalidation_price"]:
-                await self._update_signal_state(signal_id, "INVALIDATED", f"Price (${live_price:.4f}) dropped below invalidation stop.")
+                await self._update_signal_state(signal_id, "INVALIDATED", f"Price (${format_price(live_price)}) dropped below invalidation stop.")
                 return {"success": False, "error": "Trade rejected: live price breached structural invalidation stop.", "status": "INVALIDATED"}
 
             # Check target reached
             if live_price >= sig["tp1_price"]:
-                await self._update_signal_state(signal_id, "TARGET_REACHED_BEFORE_ENTRY", f"Live price (${live_price:.4f}) already reached TP1 (${sig['tp1_price']:.4f}).")
+                await self._update_signal_state(signal_id, "TARGET_REACHED_BEFORE_ENTRY", f"Live price (${format_price(live_price)}) already reached TP1 (${format_price(sig['tp1_price'], live_price)}).")
                 return {"success": False, "error": "Trade rejected: price already reached TP1 target. Entry window closed.", "status": "TARGET_REACHED_BEFORE_ENTRY"}
 
             # Check price runaway
             if live_price > (sig["entry_zone_max"] * 1.006):
-                await self._update_signal_state(signal_id, "MISSED_ENTRY", f"Live price (${live_price:.4f}) exceeded entry zone.")
+                await self._update_signal_state(signal_id, "MISSED_ENTRY", f"Live price (${format_price(live_price)}) exceeded entry zone.")
                 return {"success": False, "error": "Trade rejected: price moved beyond acceptable entry zone.", "status": "MISSED_ENTRY"}
 
             # Check feed freshness
@@ -410,7 +410,7 @@ class SignalLifecycleGuard:
                     "tp2": sig["tp2_price"],
                     "notional_usd": res.get("notional_usd"),
                     "quantity": res.get("quantity"),
-                    "message": f"Confirmed swing trade executed for {clean_sym} @ ${live_price:.4f}"
+                    "message": f"Confirmed swing trade executed for {clean_sym} @ ${format_price(live_price)}"
                 }
             else:
                 # Order rejected by risk engine (e.g. circuit breaker, cash cap)

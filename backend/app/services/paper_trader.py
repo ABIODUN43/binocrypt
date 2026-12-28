@@ -2,6 +2,7 @@ import aiosqlite
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 from ..core.config import settings
+from ..core.price_precision import round_price
 from ..models.schemas import PaperAccountSummary, PaperPosition, PaperOrderRequest
 from .market_data import market_data
 from .risk_engine import risk_engine
@@ -205,8 +206,8 @@ class PaperTradingService:
             return {"success": False, "error": "Stop loss must be lower than entry price for spot long."}
 
         risk_dist = entry_price - stop_loss
-        tp1 = req.tp1 or round(entry_price + (risk_dist * 1.8), 4)
-        tp2 = req.tp2 or round(entry_price + (risk_dist * 3.0), 4)
+        tp1 = req.tp1 or round_price(entry_price + (risk_dist * 1.8), entry_price)
+        tp2 = req.tp2 or round_price(entry_price + (risk_dist * 3.0), entry_price)
 
         # 4. Calculate Sizing via Risk Engine
         if req.custom_notional_usd:

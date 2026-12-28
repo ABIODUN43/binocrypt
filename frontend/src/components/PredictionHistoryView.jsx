@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { formatPrice } from '../utils/formatters';
 import { Award, CheckCircle2, XCircle, Clock, ShieldCheck, RefreshCw, Filter } from 'lucide-react';
 
 export default function PredictionHistoryView({ symbol, onSelectCoin }) {
@@ -198,12 +199,12 @@ export default function PredictionHistoryView({ symbol, onSelectCoin }) {
 
                     {/* Entry Price */}
                     <td className="py-3 px-3 text-gray-300">
-                      ${s.entry_price < 1 ? s.entry_price.toFixed(4) : s.entry_price.toFixed(2)}
+                      ${formatPrice(s.entry_price)}
                     </td>
 
                     {/* Exit Price */}
                     <td className="py-3 px-3 text-gray-300">
-                      {s.actual_exit_price ? `$${s.actual_exit_price < 1 ? s.actual_exit_price.toFixed(4) : s.actual_exit_price.toFixed(2)}` : '—'}
+                      {s.actual_exit_price ? `$${formatPrice(s.actual_exit_price, s.entry_price)}` : '—'}
                     </td>
 
                     {/* Return % */}

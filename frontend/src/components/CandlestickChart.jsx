@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../services/api';
+import { formatPrice as formatAdaptivePrice } from '../utils/formatters';
 import { RefreshCw, Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
 
 export default function CandlestickChart({ symbol, setup }) {
@@ -67,7 +68,7 @@ export default function CandlestickChart({ symbol, setup }) {
   const getY = (price) => padding.top + plotHeight - ((price - minPrice) / priceRange) * plotHeight;
   const candleWidth = Math.max(3, (plotWidth / validCandles.length) * 0.65);
 
-  const formatPrice = (p) => p < 1 ? p.toFixed(4) : p.toFixed(2);
+  const formatPrice = (p) => formatAdaptivePrice(p, maxPrice);
 
   return (
     <div className="terminal-card p-4">

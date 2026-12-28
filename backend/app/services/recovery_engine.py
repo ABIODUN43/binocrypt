@@ -17,6 +17,7 @@ import math
 import asyncio
 from datetime import datetime, timezone
 from typing import Dict, Any, List, Optional, Tuple
+from ..core.price_precision import round_price, format_price
 import pandas as pd
 import numpy as np
 import aiosqlite
@@ -87,8 +88,8 @@ class ProbabilisticRecoveryEngine:
         optimal_strategy_key = self._select_optimal_strategy(strategy_benchmarks)
         optimal_strat = strategy_benchmarks[optimal_strategy_key]
         preferred_entry = optimal_strat["entry_price"]
-        entry_lower = round(preferred_entry * 0.995, 4)
-        entry_upper = round(preferred_entry * 1.005, 4)
+        entry_lower = round_price(preferred_entry * 0.995, current_price)
+        entry_upper = round_price(preferred_entry * 1.005, current_price)
 
         # 6. Generate 14-Day Target-Specific Recovery Probability Matrix
         target_forecasts, barrier_probs = self._calculate_14d_target_probabilities(
@@ -337,7 +338,7 @@ class ProbabilisticRecoveryEngine:
             "dist_sma50_pct": dist_sma50_pct,
             "rsi_14": rsi_14,
             "rsi_slope": rsi_slope,
-            "atr_14": round(float(tr.rolling(14).mean().iloc[-1]), 4),
+            "atr_14": round_price(float(tr.rolling(14).mean().iloc[-1]), current_price),
             "base_compression_ratio": base_compression_ratio,
             "volume_exhaustion_ratio": volume_exhaustion_ratio,
             "higher_low_count": hl_count,
@@ -368,12 +369,12 @@ class ProbabilisticRecoveryEngine:
         atr = features.get("atr_14", current_price * 0.03)
 
         # Candidate entry price models
-        entry_a = round(max(invalidation_price * 1.006, floor_price * 1.002), 4)  # Deepest depression
-        entry_b = round(floor_price + (atr * 0.35), 4)                           # Exhaustion zone
-        entry_c = round(floor_price + (atr * 0.75), 4)                           # Stabilisation base midpoint
-        entry_d = round(current_price * 0.992, 4)                                # Early recovery pivot reclaim
-        entry_e = round(current_price * 1.002, 4)                                # Confirmed reversal entry
-        entry_f = round(max(entry_c, current_price - (atr * 0.6)), 4)           # Conditional pullback limit
+        entry_a = round_price(max(invalidation_price * 1.006, floor_price * 1.002), current_price)  # Deepest depression
+        entry_b = round_price(floor_price + (atr * 0.35), current_price)                           # Exhaustion zone
+        entry_c = round_price(floor_price + (atr * 0.75), current_price)                           # Stabilisation base midpoint
+        entry_d = round_price(current_price * 0.992, current_price)                                # Early recovery pivot reclaim
+        entry_e = round_price(current_price * 1.002, current_price)                                # Confirmed reversal entry
+        entry_f = round_price(max(entry_c, current_price - (atr * 0.6)), current_price)           # Conditional pullback limit
 
         candidates = [
             ("strategy_a", "Strategy A — Deep-Depression Entry", entry_a, 0.54, -6.5, +12.0, "Deep value entry near absolute cycle floor. High reward but higher invalidation vulnerability."),
@@ -387,12 +388,12 @@ class ProbabilisticRecoveryEngine:
         benchmarks = {}
         for key, name, ep, base_win, mae_pct, mfe_pct, desc in candidates:
             # Risk from this entry to invalidation
-            risk_dist = max(0.0001, ep - invalidation_price)
+            risk_dist = max(ep * 1e-6, ep - invalidation_price)
             risk_pct = round((risk_dist / ep) * 100.0, 2)
             
             # Primary target TP1 is 1.8x risk or at least 5.5%
             tp1_dist = max(ep * 0.055, risk_dist * 1.85)
-            tp1_price = round(ep + tp1_dist, 4)
+            tp1_price = round_price(ep + tp1_dist, current_price)
             reward_pct = round((tp1_dist / ep) * 100.0, 2)
             rr = round(reward_pct / (risk_pct + 1e-9), 2)
 
@@ -458,7 +459,7 @@ class ProbabilisticRecoveryEngine:
         Calculates 14-day first-passage probabilities for 4 ordered recovery targets.
         Enforces strict mathematical monotonicity: P(TP1) >= P(TP2) >= P(TP3) >= P(TP4).
         """
-        risk_dist = max(0.0001, entry_price - invalidation_price)
+        risk_dist = max(entry_price * 1e-6, entry_price - invalidation_price)
         risk_pct = (risk_dist / entry_price) * 100.0
 
         # Define 4 hierarchical targets (TP1 to TP4)
@@ -487,7 +488,7 @@ class ProbabilisticRecoveryEngine:
         target_forecasts = []
 
         for i, (name, gain_pct, min_rr, expected_days, rationale) in enumerate(targets_config):
-            tp_price = round(entry_price * (1.0 + gain_pct), 4)
+            tp_price = round_price(entry_price * (1.0 + gain_pct), current_price)
             p_val = round(probs[i], 3)
             p_pct = round(p_val * 100.0, 1)
 
@@ -561,7 +562,7 @@ class ProbabilisticRecoveryEngine:
                 "decision": "ENTER",
                 "badge": "ENTER (SPOT BUY)",
                 "color": "emerald",
-                "reason": f"Statistically favorable entry confirmed. TP1 hit probability is {tp1_prob}% with +{net_exp}% net expectancy. Price is within optimal entry zone (${entry_lower:.4f}–${entry_upper:.4f})."
+                "reason": f"Statistically favorable entry confirmed. TP1 hit probability is {tp1_prob}% with +{net_exp}% net expectancy. Price is within optimal entry zone (${format_price(entry_lower, current_price)}–${format_price(entry_upper, current_price)})."
             }
 
         # Case 2: Attractive setup but price has not arrived at optimal zone (Wait for limit/pullback)
@@ -571,7 +572,7 @@ class ProbabilisticRecoveryEngine:
                 "decision": "WAIT",
                 "badge": "WAIT (AWAITING OPTIMAL ENTRY)",
                 "color": "cyan",
-                "reason": f"Setup has positive expectancy (+{net_exp}%), but spot price is {abs(dist_to_entry_pct):.2f}% {direction_str} optimal entry (${preferred_entry:.4f}). Wait for pullback into ${entry_lower:.4f}–${entry_upper:.4f} to protect R:R."
+                "reason": f"Setup has positive expectancy (+{net_exp}%), but spot price is {abs(dist_to_entry_pct):.2f}% {direction_str} optimal entry (${format_price(preferred_entry, current_price)}). Wait for pullback into ${format_price(entry_lower, current_price)}–${format_price(entry_upper, current_price)} to protect R:R."
             }
 
         # Case 3: Exhaustion/Depression present but stabilization not yet established

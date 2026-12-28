@@ -1,5 +1,6 @@
 from typing import Dict, Any, List, Optional
 from datetime import datetime
+from ..core.price_precision import round_price, format_price
 from ..models.schemas import TradeSetup, OpportunityScore
 
 class SetupEngine:
@@ -21,8 +22,8 @@ class SetupEngine:
         stype = structure_1h.get("structure_type", "SIDEWAYS_RANGE")
 
         # Determine Entry Zone
-        entry_zone_min = round(price * 0.997, 4)
-        entry_zone_max = round(price * 1.002, 4)
+        entry_zone_min = round_price(price * 0.997, price)
+        entry_zone_max = round_price(price * 1.002, price)
 
         # Stop Loss Placement (Below swing low or 1.5 * ATR)
         stop_candidates = []
@@ -39,16 +40,16 @@ class SetupEngine:
         else:
             stop_loss = price * 0.975 # default 2.5% stop
 
-        stop_loss = round(stop_loss, 4)
+        stop_loss = round_price(stop_loss, price)
         risk_distance = price - stop_loss
         stop_distance_pct = round((risk_distance / price) * 100.0, 2)
 
         # Targets
         # TP1: 1.8x risk
-        tp1 = round(price + (risk_distance * 1.8), 4)
+        tp1 = round_price(price + (risk_distance * 1.8), price)
         # TP2: 3.0x risk
-        tp2 = round(price + (risk_distance * 3.0), 4)
-        rr_ratio = round((tp1 - price) / (risk_distance + 1e-9), 2)
+        tp2 = round_price(price + (risk_distance * 3.0), price)
+        rr_ratio = round((tp1 - price) / (risk_distance + 1e-12), 2)
 
         # Setup type name
         if stype == "BREAKOUT":
@@ -68,7 +69,7 @@ class SetupEngine:
         else:
             signal_state = "NO_TRADE"
 
-        invalidation = f"1H candle close below ${stop_loss} ({stop_distance_pct}% from entry)"
+        invalidation = f"1H candle close below ${format_price(stop_loss, price)} ({stop_distance_pct}% from entry)"
 
         rationale = []
         if score.trend_score >= 14:
@@ -89,7 +90,7 @@ class SetupEngine:
             grade=score.grade,
             entry_zone_min=entry_zone_min,
             entry_zone_max=entry_zone_max,
-            current_price=round(price, 4),
+            current_price=round_price(price, price),
             stop_loss=stop_loss,
             tp1=tp1,
             tp2=tp2,
