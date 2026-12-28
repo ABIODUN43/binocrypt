@@ -1,0 +1,3646 @@
+{
+  "study_id": "BR-005.2-STAGE2",
+  "generated_at_utc": "2026-12-15T15:21:03.165900+00:00",
+  "governance_status": "RESEARCH_ONLY",
+  "stage1_frozen_report_ref": "br005_2_stage1_report.json",
+  "stage1_followup_verification": {
+    "check_2a_calendar_continuity": {
+      "internal_date_gaps": [],
+      "zero_trade_halt_bar_positions": [
+        {
+          "symbol": "KLAYUSDT",
+          "excluded_timestamps_ms": [
+            1730160000000,
+            1730246400000
+          ],
+          "excluded_dates_utc": [
+            "2024-10-29",
+            "2024-10-30"
+          ],
+          "last_executable_date_utc": "2024-10-28",
+          "strictly_trailing_after_last_trade": true
+        }
+      ],
+      "feature_label_alignment_mismatches": [],
+      "calendar_compression_detected": false
+    },
+    "check_2b_delisting_and_listing_evidence": {
+      "exchange_info_verified_at_utc": "2026-12-08T14:58:11.893812+00:00",
+      "active_full_span_count": 74,
+      "late_listed_symbols": [
+        {
+          "symbol": "TIAUSDT",
+          "listed_date": "2023-10-31",
+          "executable_bars": 1061,
+          "binance_status": "TRADING"
+        }
+      ],
+      "delisted_break_symbols": [
+        {
+          "symbol": "BALUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2025-04-16",
+          "last_executable_date": "2025-04-16",
+          "last_executable_close": 0.967,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2025-04-16 02:00:00+00:00",
+          "last_1h_close": 0.967,
+          "last_1h_trades": 1590,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "EOSUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2025-05-26",
+          "last_executable_date": "2025-05-26",
+          "last_executable_close": 0.7799,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2025-05-26 02:00:00+00:00",
+          "last_1h_close": 0.7799,
+          "last_1h_trades": 4747,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "FLMUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2025-11-12",
+          "last_executable_date": "2025-11-12",
+          "last_executable_close": 0.0167,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2025-11-12 02:00:00+00:00",
+          "last_1h_close": 0.0167,
+          "last_1h_trades": 3064,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "FTMUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2025-01-13",
+          "last_executable_date": "2025-01-13",
+          "last_executable_close": 0.6994,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2025-01-13 02:00:00+00:00",
+          "last_1h_close": 0.6994,
+          "last_1h_trades": 4234,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "KLAYUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2024-10-28",
+          "last_executable_date": "2024-10-28",
+          "last_executable_close": 0.1255,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2024-10-28 02:00:00+00:00",
+          "last_1h_close": 0.1255,
+          "last_1h_trades": 973,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 2
+        },
+        {
+          "symbol": "LRCUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2026-04-01",
+          "last_executable_date": "2026-04-01",
+          "last_executable_close": 0.01879,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2026-04-01 02:00:00+00:00",
+          "last_1h_close": 0.01879,
+          "last_1h_trades": 11031,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "MATICUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2024-09-10",
+          "last_executable_date": "2024-09-10",
+          "last_executable_close": 0.3794,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2024-09-10 02:00:00+00:00",
+          "last_1h_close": 0.3794,
+          "last_1h_trades": 1250,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "MKRUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2025-09-15",
+          "last_executable_date": "2025-09-15",
+          "last_executable_close": 1813.7,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2025-09-15 02:00:00+00:00",
+          "last_1h_close": 1813.7,
+          "last_1h_trades": 1692,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "OCEANUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2024-07-01",
+          "last_executable_date": "2024-07-01",
+          "last_executable_close": 0.6123,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2024-07-01 02:00:00+00:00",
+          "last_1h_close": 0.6123,
+          "last_1h_trades": 5837,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "RNDRUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2024-07-22",
+          "last_executable_date": "2024-07-22",
+          "last_executable_close": 7.03,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2024-07-22 02:00:00+00:00",
+          "last_1h_close": 7.03,
+          "last_1h_trades": 4154,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "STORJUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2026-09-03",
+          "last_executable_date": "2026-09-03",
+          "last_executable_close": 0.0298,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2026-09-03 02:00:00+00:00",
+          "last_1h_close": 0.0298,
+          "last_1h_trades": 917,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "WAVESUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2024-06-17",
+          "last_executable_date": "2024-06-17",
+          "last_executable_close": 1.076,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2024-06-17 02:00:00+00:00",
+          "last_1h_close": 1.076,
+          "last_1h_trades": 2789,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        },
+        {
+          "symbol": "XMRUSDT",
+          "listed_date": "2023-09-27",
+          "delisted_date": "2024-02-20",
+          "last_executable_date": "2024-02-20",
+          "last_executable_close": 118.7,
+          "binance_status": "BREAK",
+          "last_1h_open_utc": "2024-02-20 02:00:00+00:00",
+          "last_1h_close": 118.7,
+          "last_1h_trades": 2132,
+          "terminal_price_verified": true,
+          "excluded_zero_trade_bars": 0
+        }
+      ]
+    },
+    "check_2c_unresolved_symbols": [
+      {
+        "symbol": "APIUSDT",
+        "binance_status": "NOT_IN_EXCHANGE_INFO",
+        "has_local_raw": false,
+        "unresolved_flag": true,
+        "treatment": "Explicitly excluded with unresolved_flag=True; zero invented prices/returns."
+      },
+      {
+        "symbol": "KASUSDT",
+        "binance_status": "NOT_IN_EXCHANGE_INFO",
+        "has_local_raw": false,
+        "unresolved_flag": true,
+        "treatment": "Explicitly excluded with unresolved_flag=True; zero invented prices/returns."
+      },
+      {
+        "symbol": "NUUSDT",
+        "binance_status": "BREAK",
+        "has_local_raw": false,
+        "unresolved_flag": true,
+        "treatment": "Explicitly excluded with unresolved_flag=True; zero invented prices/returns."
+      }
+    ],
+    "check_2d_warmup_row_distribution": {
+      "lt_30": 2552,
+      "ge_30_lt_90": 5280,
+      "ge_90": 81138,
+      "total": 88970
+    },
+    "check_2e_collinear_365d_low_analysis": {
+      "overall_pearson_corr": 0.9999795079470012,
+      "pct_rows_differ_gt_1e6_overall": 25.41980442845903,
+      "pct_rows_differ_gt_1e6_bars_le_365": 16.411682892906814,
+      "pct_rows_differ_gt_1e6_bars_gt_365": 30.390344298322113,
+      "corr_bars_gt_365": 0.9999799182906929,
+      "max_abs_diff": 69.29701220091714
+    }
+  },
+  "policy_predictive_summaries": {
+    "POLICY_3_CONTIGUOUS_RETRAIN_880d": {
+      "ic_exec_14d": {
+        "Model3_LambdaRank": {
+          "n_days": 880,
+          "mean_rank_ic": 0.04910710917667758,
+          "std_rank_ic": 0.1858999148573916,
+          "q_means": {
+            "1": -0.013603791189764266,
+            "2": -0.008194129646375333,
+            "3": -0.007211465378922246,
+            "4": -0.008256715120339982,
+            "5": 0.0036229414699155333
+          },
+          "q5_q1_spread": 0.0172267326596798,
+          "is_strictly_monotonic": false
+        },
+        "Model2_LightGBM_Reg": {
+          "n_days": 880,
+          "mean_rank_ic": 0.016994740161981034,
+          "std_rank_ic": 0.16392000128367154,
+          "q_means": {
+            "1": -0.00984355601963073,
+            "2": -0.007951510526791905,
+            "3": -0.0049705392410135316,
+            "4": -0.00482750345289488,
+            "5": -0.005727900148790182
+          },
+          "q5_q1_spread": 0.004115655870840547,
+          "is_strictly_monotonic": false
+        },
+        "Model1_Ridge": {
+          "n_days": 880,
+          "mean_rank_ic": -0.046718521459095635,
+          "std_rank_ic": 0.18372353888277693,
+          "q_means": {
+            "1": -0.0025850973759257902,
+            "2": -0.005318423948683588,
+            "3": -0.006570114413264991,
+            "4": -0.008606611226009052,
+            "5": -0.010597549862811473
+          },
+          "q5_q1_spread": -0.008012452486885683,
+          "is_strictly_monotonic": false
+        },
+        "B0_Random": {
+          "n_days": 880,
+          "mean_rank_ic": -0.004098073371930053,
+          "std_rank_ic": 0.11114646618232871,
+          "q_means": {
+            "1": -0.00517041126282339,
+            "2": -0.007033863613933804,
+            "3": -0.005768763830054852,
+            "4": -0.005961385267895609,
+            "5": -0.009497299466575359
+          },
+          "q5_q1_spread": -0.0043268882037519685,
+          "is_strictly_monotonic": false
+        },
+        "B1_Momentum": {
+          "n_days": 880,
+          "mean_rank_ic": -0.018322914378576652,
+          "std_rank_ic": 0.18699757280068224,
+          "q_means": {
+            "1": -0.0045944445750620054,
+            "2": -0.00972906110039514,
+            "3": -0.008308926105059433,
+            "4": -0.007842371864317889,
+            "5": -0.003242472133894684
+          },
+          "q5_q1_spread": 0.0013519724411673213,
+          "is_strictly_monotonic": false
+        },
+        "B2_Reversal": {
+          "n_days": 880,
+          "mean_rank_ic": -0.048021546902252736,
+          "std_rank_ic": 0.23360665124897148,
+          "q_means": {
+            "1": 0.004062543260505068,
+            "2": -0.009943299545018474,
+            "3": -0.009379321920537037,
+            "4": -0.009791689945096995,
+            "5": -0.008790635869245252
+          },
+          "q5_q1_spread": -0.012853179129750321,
+          "is_strictly_monotonic": false
+        }
+      },
+      "ic_close_14d": {
+        "Model3_LambdaRank": {
+          "n_days": 880,
+          "mean_rank_ic": 0.04897942273544467,
+          "std_rank_ic": 0.18582741008158649,
+          "q_means": {
+            "1": -0.013562371299557433,
+            "2": -0.008106970594596426,
+            "3": -0.007132956257397885,
+            "4": -0.008198800092341892,
+            "5": 0.0036674146777334288
+          },
+          "q5_q1_spread": 0.01722978597729086,
+          "is_strictly_monotonic": false
+        },
+        "Model2_LightGBM_Reg": {
+          "n_days": 880,
+          "mean_rank_ic": 0.016826502451446016,
+          "std_rank_ic": 0.16384128051659655,
+          "q_means": {
+            "1": -0.009785725623943153,
+            "2": -0.007887358221713051,
+            "3": -0.0048902388721753735,
+            "4": -0.004771301988253916,
+            "5": -0.0056784082657092535
+          },
+          "q5_q1_spread": 0.004107317358233899,
+          "is_strictly_monotonic": false
+        },
+        "Model1_Ridge": {
+          "n_days": 880,
+          "mean_rank_ic": -0.04680380092896891,
+          "std_rank_ic": 0.18384369972596787,
+          "q_means": {
+            "1": -0.0025192863463157134,
+            "2": -0.005251451563566329,
+            "3": -0.006506251027894958,
+            "4": -0.008536056575432533,
+            "5": -0.010556728662699962
+          },
+          "q5_q1_spread": -0.00803744231638425,
+          "is_strictly_monotonic": false
+        },
+        "B0_Random": {
+          "n_days": 880,
+          "mean_rank_ic": -0.00401878722460063,
+          "std_rank_ic": 0.11111667963792703,
+          "q_means": {
+            "1": -0.005114784329689964,
+            "2": -0.0069772785427558905,
+            "3": -0.005712217977921739,
+            "4": -0.005890742321183465,
+            "5": -0.00942910995162629
+          },
+          "q5_q1_spread": -0.004314325621936325,
+          "is_strictly_monotonic": false
+        },
+        "B1_Momentum": {
+          "n_days": 880,
+          "mean_rank_ic": -0.018593386599778862,
+          "std_rank_ic": 0.18699192372536583,
+          "q_means": {
+            "1": -0.004511052045894311,
+            "2": -0.009650241577738512,
+            "3": -0.008239244259049617,
+            "4": -0.0077831365609575456,
+            "5": -0.003225628476382873
+          },
+          "q5_q1_spread": 0.0012854235695114375,
+          "is_strictly_monotonic": false
+        },
+        "B2_Reversal": {
+          "n_days": 880,
+          "mean_rank_ic": -0.04777517453442409,
+          "std_rank_ic": 0.23367948729988322,
+          "q_means": {
+            "1": 0.004077427172977498,
+            "2": -0.009893468521839444,
+            "3": -0.009306821671459499,
+            "4": -0.009707823870973697,
+            "5": -0.00870255955667318
+          },
+          "q5_q1_spread": -0.012779986729650679,
+          "is_strictly_monotonic": false
+        }
+      }
+    },
+    "POLICY_1A_FROZEN_SINGLE_880d": {
+      "ic_exec_14d": {
+        "Model3_LambdaRank": {
+          "n_days": 880,
+          "mean_rank_ic": -0.031768066125582514,
+          "std_rank_ic": 0.20399470389289978,
+          "q_means": {
+            "1": -0.005364842063030012,
+            "2": -0.010702859287002738,
+            "3": -0.00837966845997146,
+            "4": -0.006581383363517437,
+            "5": -0.0027546133451269036
+          },
+          "q5_q1_spread": 0.002610228717903108,
+          "is_strictly_monotonic": false
+        },
+        "Model2_LightGBM_Reg": {
+          "n_days": 880,
+          "mean_rank_ic": -0.02603765506784299,
+          "std_rank_ic": 0.16328840761364616,
+          "q_means": {
+            "1": -0.0033199257289437067,
+            "2": -0.006685214322290968,
+            "3": -0.006967320578766131,
+            "4": -0.00809364329281119,
+            "5": -0.008552151819719645
+          },
+          "q5_q1_spread": -0.005232226090775938,
+          "is_strictly_monotonic": false
+        },
+        "Model1_Ridge": {
+          "n_days": 880,
+          "mean_rank_ic": -0.11467691150424202,
+          "std_rank_ic": 0.24487613240713824,
+          "q_means": {
+            "1": 0.007301030393245504,
+            "2": -0.005039773621914015,
+            "3": -0.00786802905236851,
+            "4": -0.012283306386924861,
+            "5": -0.015888494463119657
+          },
+          "q5_q1_spread": -0.023189524856365162,
+          "is_strictly_monotonic": false
+        },
+        "B0_Random": {
+          "n_days": 880,
+          "mean_rank_ic": 0.0016863161021682907,
+          "std_rank_ic": 0.11237140186487801,
+          "q_means": {
+            "1": -0.007733904537589041,
+            "2": -0.007718335596539704,
+            "3": -0.0055173571982751485,
+            "4": -0.0071774141937490325,
+            "5": -0.0053623831612161655
+          },
+          "q5_q1_spread": 0.0023715213763728753,
+          "is_strictly_monotonic": false
+        },
+        "B1_Momentum": {
+          "n_days": 880,
+          "mean_rank_ic": -0.018322914378576652,
+          "std_rank_ic": 0.18699757280068224,
+          "q_means": {
+            "1": -0.0045944445750620054,
+            "2": -0.00972906110039514,
+            "3": -0.008308926105059433,
+            "4": -0.007842371864317889,
+            "5": -0.003242472133894684
+          },
+          "q5_q1_spread": 0.0013519724411673213,
+          "is_strictly_monotonic": false
+        },
+        "B2_Reversal": {
+          "n_days": 880,
+          "mean_rank_ic": -0.048021546902252736,
+          "std_rank_ic": 0.23360665124897148,
+          "q_means": {
+            "1": 0.004062543260505068,
+            "2": -0.009943299545018474,
+            "3": -0.009379321920537037,
+            "4": -0.009791689945096995,
+            "5": -0.008790635869245252
+          },
+          "q5_q1_spread": -0.012853179129750321,
+          "is_strictly_monotonic": false
+        }
+      },
+      "ic_close_14d": {
+        "Model3_LambdaRank": {
+          "n_days": 880,
+          "mean_rank_ic": -0.03168475111355645,
+          "std_rank_ic": 0.20405913068697867,
+          "q_means": {
+            "1": -0.00531978537108739,
+            "2": -0.010641321287369093,
+            "3": -0.008311509357070937,
+            "4": -0.006513765961532149,
+            "5": -0.0026885227544482526
+          },
+          "q5_q1_spread": 0.002631262616639137,
+          "is_strictly_monotonic": false
+        },
+        "Model2_LightGBM_Reg": {
+          "n_days": 880,
+          "mean_rank_ic": -0.026001849446005594,
+          "std_rank_ic": 0.16330940524341162,
+          "q_means": {
+            "1": -0.003273672597869897,
+            "2": -0.006612976722996515,
+            "3": -0.006897217794480926,
+            "4": -0.008016389637035395,
+            "5": -0.008508879765698984
+          },
+          "q5_q1_spread": -0.005235207167829087,
+          "is_strictly_monotonic": false
+        },
+        "Model1_Ridge": {
+          "n_days": 880,
+          "mean_rank_ic": -0.11443424439834299,
+          "std_rank_ic": 0.2448860100123479,
+          "q_means": {
+            "1": 0.007332281126095942,
+            "2": -0.004987180838703344,
+            "3": -0.0077869814734186716,
+            "4": -0.01221558212863424,
+            "5": -0.015812142480418127
+          },
+          "q5_q1_spread": -0.02314442360651407,
+          "is_strictly_monotonic": false
+        },
+        "B0_Random": {
+          "n_days": 880,
+          "mean_rank_ic": 0.001820168932472072,
+          "std_rank_ic": 0.1123127453997313,
+          "q_means": {
+            "1": -0.007670162111731181,
+            "2": -0.0076548429149036964,
+            "3": -0.0054633863492539875,
+            "4": -0.007117889722792553,
+            "5": -0.005295239473266115
+          },
+          "q5_q1_spread": 0.002374922638465066,
+          "is_strictly_monotonic": false
+        },
+        "B1_Momentum": {
+          "n_days": 880,
+          "mean_rank_ic": -0.018593386599778862,
+          "std_rank_ic": 0.18699192372536583,
+          "q_means": {
+            "1": -0.004511052045894311,
+            "2": -0.009650241577738512,
+            "3": -0.008239244259049617,
+            "4": -0.0077831365609575456,
+            "5": -0.003225628476382873
+          },
+          "q5_q1_spread": 0.0012854235695114375,
+          "is_strictly_monotonic": false
+        },
+        "B2_Reversal": {
+          "n_days": 880,
+          "mean_rank_ic": -0.04777517453442409,
+          "std_rank_ic": 0.23367948729988322,
+          "q_means": {
+            "1": 0.004077427172977498,
+            "2": -0.009893468521839444,
+            "3": -0.009306821671459499,
+            "4": -0.009707823870973697,
+            "5": -0.00870255955667318
+          },
+          "q5_q1_spread": -0.012779986729650679,
+          "is_strictly_monotonic": false
+        }
+      }
+    },
+    "POLICY_1B_LEGACY_BRIDGED_766d": {
+      "ic_exec_14d": {
+        "Model3_LambdaRank": {
+          "n_days": 766,
+          "mean_rank_ic": 0.04064513681603391,
+          "std_rank_ic": 0.16058971736010294,
+          "q_means": {
+            "1": -0.0044040824948351764,
+            "2": -0.0030741856613845544,
+            "3": -0.004377731635917485,
+            "4": -0.0002025660636914299,
+            "5": 0.0072033569318070536
+          },
+          "q5_q1_spread": 0.01160743942664223,
+          "is_strictly_monotonic": false
+        }
+      }
+    },
+    "POLICY_2A_LEGACY_GAP_CASH_active364d": {
+      "ic_exec_14d": {
+        "Model3_LambdaRank": {
+          "n_days": 364,
+          "mean_rank_ic": 0.05565270580236247,
+          "std_rank_ic": 0.1630929252578579,
+          "q_means": {
+            "1": -0.003075237544060142,
+            "2": -0.0020036229883049765,
+            "3": 0.002054784293509256,
+            "4": 0.004074041606381504,
+            "5": 0.01783432709889517
+          },
+          "q5_q1_spread": 0.020909564642955313,
+          "is_strictly_monotonic": true
+        }
+      }
+    }
+  },
+  "portfolio_simulation_summaries": {
+    "P3_Full880d__M3_Q5_Unhedged": {
+      "strategy": "P3_Full880d_M3_Q5_Unhedged",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.36400400929050325,
+      "cum_return_net": -0.4220664838900632,
+      "total_fee_drag_pct": 9.129188558520108,
+      "total_fees_paid_nav_units": 0.08281572795874093,
+      "cagr_gross": -0.17114562099301933,
+      "cagr_net": -0.2034125877219506,
+      "ann_vol_net": 0.680939011503721,
+      "sharpe_net": 0.008150265139267284,
+      "sortino_net": 0.01156185722262572,
+      "max_drawdown_gross": 0.7263131063597057,
+      "max_drawdown_net": 0.7404202958251469,
+      "calmar_net": -0.2747258399977562,
+      "avg_daily_traded_notional_pct": 0.05422340963014516,
+      "annualized_traded_notional": 19.791544515002983,
+      "avg_daily_oneway_turnover_pct": 0.02711170481507258,
+      "annualized_oneway_turnover": 9.895772257501491,
+      "avg_daily_unnetted_cohort_traded_pct": 0.05389871668498493,
+      "cohort_netting_fee_savings_pct": -0.6024131280488954,
+      "avg_market_exposure": 0.9918277901958785,
+      "avg_cash_exposure": 0.008172209804121543,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.031586232254399715,
+          "ann_vol_net": 0.6943738435291726,
+          "sharpe_net": 0.3090888480565294,
+          "avg_exposure": 0.9946119812354257
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.40321633648876753,
+          "ann_vol_net": 0.6677423803886312,
+          "sharpe_net": -0.28952010349744367,
+          "avg_exposure": 0.9891794133533824
+        }
+      }
+    },
+    "P3_Full880d__M3_D10_Unhedged": {
+      "strategy": "P3_Full880d_M3_D10_Unhedged",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.3568921189104105,
+      "cum_return_net": -0.42082449696403745,
+      "total_fee_drag_pct": 9.940558618105266,
+      "total_fees_paid_nav_units": 0.09235757088619291,
+      "cagr_gross": -0.1673138099218756,
+      "cagr_net": -0.20270299377703227,
+      "ann_vol_net": 0.6452951457391725,
+      "sharpe_net": -0.027634879850391637,
+      "sortino_net": -0.03951108833037249,
+      "max_drawdown_gross": 0.6990757997046261,
+      "max_drawdown_net": 0.7164288344280808,
+      "calmar_net": -0.28293528126746653,
+      "avg_daily_traded_notional_pct": 0.05940437282098742,
+      "annualized_traded_notional": 21.68259607966041,
+      "avg_daily_oneway_turnover_pct": 0.02970218641049371,
+      "annualized_oneway_turnover": 10.841298039830205,
+      "avg_daily_unnetted_cohort_traded_pct": 0.05882523537441016,
+      "cohort_netting_fee_savings_pct": -0.9845051071894151,
+      "avg_market_exposure": 0.9923289959593276,
+      "avg_cash_exposure": 0.0076710040406724606,
+      "delisting_liquidations_count": 4,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": 0.11411804277745552,
+          "ann_vol_net": 0.6383187263796576,
+          "sharpe_net": 0.46323050370191277,
+          "avg_exposure": 0.995387606371074
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.4801488883600714,
+          "ann_vol_net": 0.6514784618486531,
+          "sharpe_net": -0.48514311134697624,
+          "avg_exposure": 0.9894195860554712
+        }
+      }
+    },
+    "P3_Full880d__M3_Q5_E1_BTC_EMA50": {
+      "strategy": "P3_Full880d_M3_Q5_E1_BTC_EMA50",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": 0.018237683506023172,
+      "cum_return_net": -0.13334877238084764,
+      "total_fee_drag_pct": 14.887246704840463,
+      "total_fees_paid_nav_units": 0.14694000286504996,
+      "cagr_gross": 0.007524509592811368,
+      "cagr_net": -0.057634161430474506,
+      "ann_vol_net": 0.484779241734732,
+      "sharpe_net": 0.12077518328887049,
+      "sortino_net": 0.17386907983496172,
+      "max_drawdown_gross": 0.5535222370645854,
+      "max_drawdown_net": 0.5931032639787596,
+      "calmar_net": -0.09717390702563816,
+      "avg_daily_traded_notional_pct": 0.09142904971145892,
+      "annualized_traded_notional": 33.3716031446825,
+      "avg_daily_oneway_turnover_pct": 0.04571452485572946,
+      "annualized_oneway_turnover": 16.68580157234125,
+      "avg_daily_unnetted_cohort_traded_pct": 0.09135920312908977,
+      "cohort_netting_fee_savings_pct": -0.07645270533989112,
+      "avg_market_exposure": 0.4849688258105456,
+      "avg_cash_exposure": 0.5150311741894544,
+      "delisting_liquidations_count": 3,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.08222290028955204,
+          "ann_vol_net": 0.6942032890711984,
+          "sharpe_net": 0.24318488695960674,
+          "avg_exposure": 0.9948078478165038
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.05570619718821068,
+          "ann_vol_net": 0.009276110834830008,
+          "sharpe_net": -4.995854348745196,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Full880d__M3_Q5_E2_Dual_Breadth": {
+      "strategy": "P3_Full880d_M3_Q5_E2_Dual_Breadth",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": 0.24745702048024576,
+      "cum_return_net": 0.0723526914849768,
+      "total_fee_drag_pct": 14.037080763770838,
+      "total_fees_paid_nav_units": 0.15868168028602858,
+      "cagr_gross": 0.09604603790565491,
+      "cagr_net": 0.029397782177810194,
+      "ann_vol_net": 0.38342217323673644,
+      "sharpe_net": 0.2674777331907162,
+      "sortino_net": 0.39110063133479156,
+      "max_drawdown_gross": 0.45043819800194745,
+      "max_drawdown_net": 0.5011395238606937,
+      "calmar_net": 0.05866187115183947,
+      "avg_daily_traded_notional_pct": 0.08582196481269634,
+      "annualized_traded_notional": 31.325017156634164,
+      "avg_daily_oneway_turnover_pct": 0.04291098240634817,
+      "annualized_oneway_turnover": 15.662508578317082,
+      "avg_daily_unnetted_cohort_traded_pct": 0.08747717722655912,
+      "cohort_netting_fee_savings_pct": 1.8921648667010738,
+      "avg_market_exposure": 0.37414921640786103,
+      "avg_cash_exposure": 0.625850783592139,
+      "delisting_liquidations_count": 3,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": 0.10732838568118153,
+          "ann_vol_net": 0.5490310920839735,
+          "sharpe_net": 0.43287806258501427,
+          "avg_exposure": 0.7674855721186894
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.0315856566565732,
+          "ann_vol_net": 0.005474778777352049,
+          "sharpe_net": -4.741590862299386,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Full880d__Bench_EW_14Tranche": {
+      "strategy": "P3_Full880d_Bench_EW_14Tranche",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.6716188878768199,
+      "cum_return_net": -0.6753313186902394,
+      "total_fee_drag_pct": 1.1302183391805887,
+      "total_fees_paid_nav_units": 0.008282335879738154,
+      "cagr_gross": -0.36990380890463936,
+      "cagr_net": -0.37286823186748586,
+      "ann_vol_net": 0.7200972335047137,
+      "sharpe_net": -0.2831625505296037,
+      "sortino_net": -0.38986105071132604,
+      "max_drawdown_gross": 0.8506457569466828,
+      "max_drawdown_net": 0.8516247535111368,
+      "calmar_net": -0.4378316040371058,
+      "avg_daily_traded_notional_pct": 0.006301785136757436,
+      "annualized_traded_notional": 2.3001515749164643,
+      "avg_daily_oneway_turnover_pct": 0.003150892568378718,
+      "annualized_oneway_turnover": 1.1500757874582321,
+      "avg_daily_unnetted_cohort_traded_pct": 0.006320962021881307,
+      "cohort_netting_fee_savings_pct": 0.303385545704693,
+      "avg_market_exposure": 0.9915648114485304,
+      "avg_cash_exposure": 0.008435188551469639,
+      "delisting_liquidations_count": 12,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.42462199777480103,
+          "ann_vol_net": 0.759054652601197,
+          "sharpe_net": -0.23253921032042918,
+          "avg_exposure": 0.9944300144077584
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.43572976364381744,
+          "ann_vol_net": 0.6809722413793327,
+          "sharpe_net": -0.33769782836617124,
+          "avg_exposure": 0.9888393744873136
+        }
+      }
+    },
+    "P3_Full880d__Bench_EW_Daily": {
+      "strategy": "P3_Full880d_Bench_EW_Daily",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.6501468023345576,
+      "cum_return_net": -0.6619904545470834,
+      "total_fee_drag_pct": 3.3850153765736857,
+      "total_fees_paid_nav_units": 0.024976604792714796,
+      "cagr_gross": -0.3531310741245457,
+      "cagr_net": -0.3623056309977487,
+      "ann_vol_net": 0.7245043918602816,
+      "sharpe_net": -0.25384542990058045,
+      "sortino_net": -0.349999449873607,
+      "max_drawdown_gross": 0.8514079812575024,
+      "max_drawdown_net": 0.8546076296283381,
+      "calmar_net": -0.42394382923460733,
+      "avg_daily_traded_notional_pct": 0.01939567513011751,
+      "annualized_traded_notional": 7.079421422492891,
+      "avg_daily_oneway_turnover_pct": 0.009697837565058756,
+      "annualized_oneway_turnover": 3.5397107112464457,
+      "avg_daily_unnetted_cohort_traded_pct": 0.019402343879370954,
+      "cohort_netting_fee_savings_pct": 0.03437084351717301,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 12,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.44161012283695344,
+          "ann_vol_net": 0.7612394594459007,
+          "sharpe_net": -0.262664396607344,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.394671072530533,
+          "ann_vol_net": 0.6877418050516564,
+          "sharpe_net": -0.24523173207698176,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P3_Full880d__Bench_EW_Matched_E1": {
+      "strategy": "P3_Full880d_Bench_EW_Matched_E1",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.4210999787885764,
+      "cum_return_net": -0.4870670348179261,
+      "total_fee_drag_pct": 11.395102150835923,
+      "total_fees_paid_nav_units": 0.07734830219963518,
+      "cagr_gross": -0.20286031001346383,
+      "cagr_net": -0.24187459718238502,
+      "ann_vol_net": 0.5298652608373927,
+      "sharpe_net": -0.2523986839823361,
+      "sortino_net": -0.3432748446428552,
+      "max_drawdown_gross": 0.7227347420526306,
+      "max_drawdown_net": 0.7394350199664556,
+      "calmar_net": -0.3271073057824035,
+      "avg_daily_traded_notional_pct": 0.06859338218709843,
+      "annualized_traded_notional": 25.036584498290928,
+      "avg_daily_oneway_turnover_pct": 0.034296691093549214,
+      "annualized_oneway_turnover": 12.518292249145464,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06867820988044769,
+      "cohort_netting_fee_savings_pct": 0.12351471230384048,
+      "avg_market_exposure": 0.4848804406933869,
+      "avg_cash_exposure": 0.515119559306613,
+      "delisting_liquidations_count": 6,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.4568170425887298,
+          "ann_vol_net": 0.7587994816639523,
+          "sharpe_net": -0.29734948729678357,
+          "avg_exposure": 0.9946265450120758
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.05569024546234491,
+          "ann_vol_net": 0.009273126869222386,
+          "sharpe_net": -4.995990820475695,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Full880d__Bench_BTC_BuyHold": {
+      "strategy": "P3_Full880d_Bench_BTC_BuyHold",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": 0.21852321326445656,
+      "cum_return_net": 0.2160910312020612,
+      "total_fee_drag_pct": 0.1996007984031989,
+      "total_fees_paid_nav_units": 0.001996007984031936,
+      "cagr_gross": 0.08542925383114053,
+      "cagr_net": 0.08453011275975886,
+      "ann_vol_net": 0.45380090390328287,
+      "sharpe_net": 0.4048197930696779,
+      "sortino_net": 0.6047983992838648,
+      "max_drawdown_gross": 0.5297176591351065,
+      "max_drawdown_net": 0.529717659135105,
+      "calmar_net": 0.1595757877843362,
+      "avg_daily_traded_notional_pct": 0.001134095445472691,
+      "annualized_traded_notional": 0.4139448375975322,
+      "avg_daily_oneway_turnover_pct": 0.0005670477227363455,
+      "annualized_oneway_turnover": 0.2069724187987661,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0011363636363636363,
+      "cohort_netting_fee_savings_pct": 0.19960079840318778,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": 0.4338663198966264,
+          "ann_vol_net": 0.4037530837432084,
+          "sharpe_net": 0.9596024433576673,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.1518797712678447,
+          "ann_vol_net": 0.4965373133170108,
+          "sharpe_net": -0.020318682276536635,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P3_Full880d__Bench_Cash": {
+      "strategy": "P3_Full880d_Bench_Cash",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": 0.0,
+      "cum_return_net": 0.0,
+      "total_fee_drag_pct": 0.0,
+      "total_fees_paid_nav_units": 0.0,
+      "cagr_gross": 0.0,
+      "cagr_net": 0.0,
+      "ann_vol_net": 0.0,
+      "sharpe_net": 0.0,
+      "sortino_net": 0.0,
+      "max_drawdown_gross": 0.0,
+      "max_drawdown_net": 0.0,
+      "calmar_net": 0.0,
+      "avg_daily_traded_notional_pct": 0.0,
+      "annualized_traded_notional": 0.0,
+      "avg_daily_oneway_turnover_pct": 0.0,
+      "annualized_oneway_turnover": 0.0,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0,
+      "cohort_netting_fee_savings_pct": 0.0,
+      "avg_market_exposure": 0.0,
+      "avg_cash_exposure": 1.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Comp766d__M3_Q5_Unhedged": {
+      "strategy": "P3_Comp766d_M3_Q5_Unhedged",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.0326168811955454,
+      "cum_return_net": -0.10250148961418637,
+      "total_fee_drag_pct": 7.224350728322948,
+      "total_fees_paid_nav_units": 0.10026872197020295,
+      "cagr_gross": -0.015676919501997788,
+      "cagr_net": -0.05022548066517507,
+      "ann_vol_net": 0.6740296512028409,
+      "sharpe_net": 0.2625303482768364,
+      "sortino_net": 0.3738922796701344,
+      "max_drawdown_gross": 0.7263131063597056,
+      "max_drawdown_net": 0.7404202958251477,
+      "calmar_net": -0.06783374381870802,
+      "avg_daily_traded_notional_pct": 0.04880851603871691,
+      "annualized_traded_notional": 17.81510835413167,
+      "avg_daily_oneway_turnover_pct": 0.024404258019358454,
+      "annualized_oneway_turnover": 8.907554177065835,
+      "avg_daily_unnetted_cohort_traded_pct": 0.04852547505988025,
+      "cohort_netting_fee_savings_pct": -0.5832832723170256,
+      "avg_market_exposure": 0.9907500629939369,
+      "avg_cash_exposure": 0.009249937006063245,
+      "delisting_liquidations_count": 6,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.2869699339073748,
+          "ann_vol_net": 0.7041258071683197,
+          "sharpe_net": 0.7018756292239149,
+          "avg_exposure": 0.9989551722288862
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.30262666847164443,
+          "ann_vol_net": 0.6432771894015219,
+          "sharpe_net": -0.20040133363203946,
+          "avg_exposure": 0.9828394961417803
+        }
+      }
+    },
+    "P3_Comp766d__M3_D10_Unhedged": {
+      "strategy": "P3_Comp766d_M3_D10_Unhedged",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.06306344970805322,
+      "cum_return_net": -0.13598250193070105,
+      "total_fee_drag_pct": 7.782712221988353,
+      "total_fees_paid_nav_units": 0.1062693489705882,
+      "cagr_gross": -0.030562390029901354,
+      "cagr_net": -0.06727652690483699,
+      "ann_vol_net": 0.6319696428383188,
+      "sharpe_net": 0.2066612527744784,
+      "sortino_net": 0.29727206924540683,
+      "max_drawdown_gross": 0.6990757997046261,
+      "max_drawdown_net": 0.7164288344280806,
+      "calmar_net": -0.0939053869300826,
+      "avg_daily_traded_notional_pct": 0.05285974512332836,
+      "annualized_traded_notional": 19.293806970014852,
+      "avg_daily_oneway_turnover_pct": 0.02642987256166418,
+      "annualized_oneway_turnover": 9.646903485007426,
+      "avg_daily_unnetted_cohort_traded_pct": 0.052417297303329294,
+      "cohort_netting_fee_savings_pct": -0.8440874344182614,
+      "avg_market_exposure": 0.9913458142076119,
+      "avg_cash_exposure": 0.008654185792388002,
+      "delisting_liquidations_count": 1,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.4222069445891323,
+          "ann_vol_net": 0.6414272444611366,
+          "sharpe_net": 0.8545919808387247,
+          "avg_exposure": 0.9998775399732058
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.392481170650653,
+          "ann_vol_net": 0.6219888619235273,
+          "sharpe_net": -0.4372460153369911,
+          "avg_exposure": 0.983120355520783
+        }
+      }
+    },
+    "P3_Comp766d__M3_Q5_E1_BTC_EMA50": {
+      "strategy": "P3_Comp766d_M3_Q5_E1_BTC_EMA50",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.33906720241464594,
+      "cum_return_net": 0.1673300989346469,
+      "total_fee_drag_pct": 12.825365296154,
+      "total_fees_paid_nav_units": 0.16831282162245073,
+      "cagr_gross": 0.14926848120751468,
+      "cagr_net": 0.07650952790514398,
+      "ann_vol_net": 0.4934327902032911,
+      "sharpe_net": 0.39733173088069,
+      "sortino_net": 0.5744556857471657,
+      "max_drawdown_gross": 0.5535222370645843,
+      "max_drawdown_net": 0.5931032639787579,
+      "calmar_net": 0.12899866271497062,
+      "avg_daily_traded_notional_pct": 0.08944128802010894,
+      "annualized_traded_notional": 32.64607012733976,
+      "avg_daily_oneway_turnover_pct": 0.04472064401005447,
+      "annualized_oneway_turnover": 16.32303506366988,
+      "avg_daily_unnetted_cohort_traded_pct": 0.08938820934878919,
+      "cohort_netting_fee_savings_pct": -0.05937994698230753,
+      "avg_market_exposure": 0.49045844846128434,
+      "avg_cash_exposure": 0.5095415515387157,
+      "delisting_liquidations_count": 2,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.22724183543244947,
+          "ann_vol_net": 0.703978085234888,
+          "sharpe_net": 0.6363127331412577,
+          "avg_exposure": 0.9991786476631483
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.04881819928888642,
+          "ann_vol_net": 0.009358974358974325,
+          "sharpe_net": -4.999999999999999,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Comp766d__M3_Q5_E2_Dual_Breadth": {
+      "strategy": "P3_Comp766d_M3_Q5_E2_Dual_Breadth",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.4753164123218019,
+      "cum_return_net": 0.29557517792,
+      "total_fee_drag_pct": 12.183540738662945,
+      "total_fees_paid_nav_units": 0.16697159569671505,
+      "cagr_gross": 0.20357734886443302,
+      "cagr_net": 0.1313281269449078,
+      "ann_vol_net": 0.40092684817065155,
+      "sharpe_net": 0.5085453297194334,
+      "sortino_net": 0.7478349752673485,
+      "max_drawdown_gross": 0.45043819800194607,
+      "max_drawdown_net": 0.5011395238606912,
+      "calmar_net": 0.26205900890270817,
+      "avg_daily_traded_notional_pct": 0.08469547890850697,
+      "annualized_traded_notional": 30.913849801605043,
+      "avg_daily_oneway_turnover_pct": 0.042347739454253484,
+      "annualized_oneway_turnover": 15.456924900802521,
+      "avg_daily_unnetted_cohort_traded_pct": 0.08590945114165206,
+      "cohort_netting_fee_savings_pct": 1.4130834465970854,
+      "avg_market_exposure": 0.3906143770795686,
+      "avg_cash_exposure": 0.6093856229204314,
+      "delisting_liquidations_count": 2,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.3330973166146989,
+          "ann_vol_net": 0.5719518576491391,
+          "sharpe_net": 0.774659776525066,
+          "avg_exposure": 0.7957729064972062
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.02814658631972855,
+          "ann_vol_net": 0.005640610262537186,
+          "sharpe_net": -4.734105946269845,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Comp766d__Bench_EW_14Tranche": {
+      "strategy": "P3_Comp766d_Bench_EW_14Tranche",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.4921552292656127,
+      "cum_return_net": -0.49732449070584184,
+      "total_fee_drag_pct": 1.0178642344410904,
+      "total_fees_paid_nav_units": 0.010238120056903872,
+      "cagr_gross": -0.2759302064500677,
+      "cagr_net": -0.279451511045978,
+      "ann_vol_net": 0.7270512707449746,
+      "sharpe_net": -0.08197176549027894,
+      "sortino_net": -0.11294138047533366,
+      "max_drawdown_gross": 0.8506457569466825,
+      "max_drawdown_net": 0.8516247535111373,
+      "calmar_net": -0.3281392536957574,
+      "avg_daily_traded_notional_pct": 0.00654173790736821,
+      "annualized_traded_notional": 2.387734336189397,
+      "avg_daily_oneway_turnover_pct": 0.003270868953684105,
+      "annualized_oneway_turnover": 1.1938671680946984,
+      "avg_daily_unnetted_cohort_traded_pct": 0.006552859282097136,
+      "cohort_netting_fee_savings_pct": 0.1697178933677157,
+      "avg_market_exposure": 0.9906216571058265,
+      "avg_cash_exposure": 0.009378342894173407,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.23119901538250487,
+          "ann_vol_net": 0.7831807918381913,
+          "sharpe_net": 0.07394877602498469,
+          "avg_exposure": 0.9988020990752305
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.3461565224916353,
+          "ann_vol_net": 0.6684356974668355,
+          "sharpe_net": -0.2586519556279011,
+          "avg_exposure": 0.982734872027632
+        }
+      }
+    },
+    "P3_Comp766d__Bench_EW_Daily": {
+      "strategy": "P3_Comp766d_Bench_EW_Daily",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.44367331436254054,
+      "cum_return_net": -0.460299998235875,
+      "total_fee_drag_pct": 2.988656065170381,
+      "total_fees_paid_nav_units": 0.03264072547414549,
+      "cagr_gross": -0.24377790666011379,
+      "cagr_net": -0.25463279901793534,
+      "ann_vol_net": 0.7349519036285517,
+      "sharpe_net": -0.027172629211755422,
+      "sortino_net": -0.03761034543041146,
+      "max_drawdown_gross": 0.8514079812575043,
+      "max_drawdown_net": 0.8546076296283395,
+      "calmar_net": -0.29795287356453004,
+      "avg_daily_traded_notional_pct": 0.019655711708813545,
+      "annualized_traded_notional": 7.174334773716944,
+      "avg_daily_oneway_turnover_pct": 0.009827855854406773,
+      "annualized_oneway_turnover": 3.587167386858472,
+      "avg_daily_unnetted_cohort_traded_pct": 0.019662762839830154,
+      "cohort_netting_fee_savings_pct": 0.035860326822056976,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.24721642740277405,
+          "ann_vol_net": 0.7840131268968703,
+          "sharpe_net": 0.04917981613948575,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.28306086714661627,
+          "ann_vol_net": 0.6843167435307083,
+          "sharpe_net": -0.1116409339470408,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P3_Comp766d__Bench_EW_Matched_E1": {
+      "strategy": "P3_Comp766d_Bench_EW_Matched_E1",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.2272760691449217,
+      "cum_return_net": -0.30498626856868405,
+      "total_fee_drag_pct": 10.056611922179604,
+      "total_fees_paid_nav_units": 0.08620221229233149,
+      "cagr_gross": -0.1156107347297769,
+      "cagr_net": -0.15916720583585853,
+      "ann_vol_net": 0.5485975441660716,
+      "sharpe_net": -0.03589484797041852,
+      "sortino_net": -0.04887032027225132,
+      "max_drawdown_gross": 0.7227347420526291,
+      "max_drawdown_net": 0.7394350199664578,
+      "calmar_net": -0.21525516311504783,
+      "avg_daily_traded_notional_pct": 0.06903877623769387,
+      "annualized_traded_notional": 25.199153326758264,
+      "avg_daily_oneway_turnover_pct": 0.03451938811884694,
+      "annualized_oneway_turnover": 12.599576663379132,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06910695882306113,
+      "cohort_netting_fee_savings_pct": 0.09866240177320851,
+      "avg_market_exposure": 0.490383682612975,
+      "avg_cash_exposure": 0.509616317387025,
+      "delisting_liquidations_count": 5,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.26932604012383676,
+          "ann_vol_net": 0.7829619483641561,
+          "sharpe_net": 0.010736786319840284,
+          "avg_exposure": 0.9990263321317522
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.048804570031331984,
+          "ann_vol_net": 0.009356307491235082,
+          "sharpe_net": -4.9999947530228885,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P3_Comp766d__Bench_BTC_BuyHold": {
+      "strategy": "P3_Comp766d_Bench_BTC_BuyHold",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.4016589835338704,
+      "cum_return_net": 0.39886126101183406,
+      "total_fee_drag_pct": 0.1996007984031989,
+      "total_fees_paid_nav_units": 0.001996007984031936,
+      "cagr_gross": 0.17456019354901842,
+      "cagr_net": 0.1734424846288154,
+      "ann_vol_net": 0.4496237470247802,
+      "sharpe_net": 0.57971091263689,
+      "sortino_net": 0.8721543394217731,
+      "max_drawdown_gross": 0.529717659135106,
+      "max_drawdown_net": 0.5297176591351065,
+      "calmar_net": 0.32742439606790275,
+      "avg_daily_traded_notional_pct": 0.001302877274172282,
+      "annualized_traded_notional": 0.47555020507288287,
+      "avg_daily_oneway_turnover_pct": 0.000651438637086141,
+      "annualized_oneway_turnover": 0.23777510253644144,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0013054830287206266,
+      "cohort_netting_fee_savings_pct": 0.19960079840321,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.5288162386360189,
+          "ann_vol_net": 0.4042680020631733,
+          "sharpe_net": 1.2199816506427186,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.08500366122492342,
+          "ann_vol_net": 0.48910079399233325,
+          "sharpe_net": 0.07452841921611565,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P3_Comp766d__Bench_Cash": {
+      "strategy": "P3_Comp766d_Bench_Cash",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.0,
+      "cum_return_net": 0.0,
+      "total_fee_drag_pct": 0.0,
+      "total_fees_paid_nav_units": 0.0,
+      "cagr_gross": 0.0,
+      "cagr_net": 0.0,
+      "ann_vol_net": 0.0,
+      "sharpe_net": 0.0,
+      "sortino_net": 0.0,
+      "max_drawdown_gross": 0.0,
+      "max_drawdown_net": 0.0,
+      "calmar_net": 0.0,
+      "avg_daily_traded_notional_pct": 0.0,
+      "annualized_traded_notional": 0.0,
+      "avg_daily_oneway_turnover_pct": 0.0,
+      "annualized_oneway_turnover": 0.0,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0,
+      "cohort_netting_fee_savings_pct": 0.0,
+      "avg_market_exposure": 0.0,
+      "avg_cash_exposure": 1.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1A_Frozen880d__M3_Q5_Unhedged": {
+      "strategy": "P1A_Frozen880d_M3_Q5_Unhedged",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.6366515171677292,
+      "cum_return_net": -0.6906462756953458,
+      "total_fee_drag_pct": 14.859320949373844,
+      "total_fees_paid_nav_units": 0.10175766502557704,
+      "cagr_gross": -0.3428959904025318,
+      "cagr_net": -0.38531194265994984,
+      "ann_vol_net": 0.8094254891517597,
+      "sharpe_net": -0.19269977450669168,
+      "sortino_net": -0.27032449940894865,
+      "max_drawdown_gross": 0.8378810925032715,
+      "max_drawdown_net": 0.8554579575359509,
+      "calmar_net": -0.450415989781423,
+      "avg_daily_traded_notional_pct": 0.091030564116653,
+      "annualized_traded_notional": 33.22615590257835,
+      "avg_daily_oneway_turnover_pct": 0.0455152820583265,
+      "annualized_oneway_turnover": 16.613077951289174,
+      "avg_daily_unnetted_cohort_traded_pct": 0.09034389885442065,
+      "cohort_netting_fee_savings_pct": -0.7600571493364905,
+      "avg_market_exposure": 0.9901933365460464,
+      "avg_cash_exposure": 0.009806663453953599,
+      "delisting_liquidations_count": 11,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.5214164255476036,
+          "ann_vol_net": 0.831142448664724,
+          "sharpe_net": -0.33082950109664805,
+          "avg_exposure": 0.9921435601734948
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.3536056379314244,
+          "ann_vol_net": 0.7881671370502824,
+          "sharpe_net": -0.05429074785500531,
+          "avg_exposure": 0.9883382457784737
+        }
+      }
+    },
+    "P1A_Frozen880d__M3_D10_Unhedged": {
+      "strategy": "P1A_Frozen880d_M3_D10_Unhedged",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.6556021996600501,
+      "cum_return_net": -0.7155777281691105,
+      "total_fee_drag_pct": 17.41355098690348,
+      "total_fees_paid_nav_units": 0.12179935967719038,
+      "cagr_gross": -0.3573340853278033,
+      "cagr_net": -0.406365690129738,
+      "ann_vol_net": 0.8236321570046793,
+      "sharpe_net": -0.21721375798406592,
+      "sortino_net": -0.3045266725511132,
+      "max_drawdown_gross": 0.8461621925661771,
+      "max_drawdown_net": 0.8657834150837794,
+      "calmar_net": -0.46936183235897994,
+      "avg_daily_traded_notional_pct": 0.10820533520019646,
+      "annualized_traded_notional": 39.494947348071705,
+      "avg_daily_oneway_turnover_pct": 0.05410266760009823,
+      "annualized_oneway_turnover": 19.747473674035852,
+      "avg_daily_unnetted_cohort_traded_pct": 0.10663272343496848,
+      "cohort_netting_fee_savings_pct": -1.4747928352285333,
+      "avg_market_exposure": 0.9897059064272117,
+      "avg_cash_exposure": 0.010294093572788245,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.5420047692727856,
+          "ann_vol_net": 0.8442622395818534,
+          "sharpe_net": -0.3567773042180101,
+          "avg_exposure": 0.9914198268140946
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.37898420605978667,
+          "ann_vol_net": 0.8034696876155152,
+          "sharpe_net": -0.07786376740490471,
+          "avg_exposure": 0.98807559191286
+        }
+      }
+    },
+    "P1A_Frozen880d__M3_Q5_E1_BTC_EMA50": {
+      "strategy": "P1A_Frozen880d_M3_Q5_E1_BTC_EMA50",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.4828645776995797,
+      "cum_return_net": -0.571881932044153,
+      "total_fee_drag_pct": 17.21288423924984,
+      "total_fees_paid_nav_units": 0.12074265554643537,
+      "cagr_gross": -0.23930446183019083,
+      "cagr_net": -0.2966319909142411,
+      "ann_vol_net": 0.5802529739668202,
+      "sharpe_net": -0.3106967906424498,
+      "sortino_net": -0.4238130579169016,
+      "max_drawdown_gross": 0.7429445304870967,
+      "max_drawdown_net": 0.7702506819866735,
+      "calmar_net": -0.3851109747142986,
+      "avg_daily_traded_notional_pct": 0.10703177719783241,
+      "annualized_traded_notional": 39.06659867720883,
+      "avg_daily_oneway_turnover_pct": 0.053515888598916206,
+      "annualized_oneway_turnover": 19.533299338604415,
+      "avg_daily_unnetted_cohort_traded_pct": 0.10679244699632705,
+      "cohort_netting_fee_savings_pct": -0.22410779810448922,
+      "avg_market_exposure": 0.4838758766116867,
+      "avg_cash_exposure": 0.5161241233883134,
+      "delisting_liquidations_count": 5,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.546673163154888,
+          "ann_vol_net": 0.8309374837189976,
+          "sharpe_net": -0.3865273764194241,
+          "avg_exposure": 0.9925659007419215
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.05560837532740015,
+          "ann_vol_net": 0.009259464745825546,
+          "sharpe_net": -4.995799505437391,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1A_Frozen880d__M3_Q5_E2_Dual_Breadth": {
+      "strategy": "P1A_Frozen880d_M3_Q5_E2_Dual_Breadth",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.27606040927573416,
+      "cum_return_net": -0.38982240317545946,
+      "total_fee_drag_pct": 15.713896855078335,
+      "total_fees_paid_nav_units": 0.13508692958849225,
+      "cagr_gross": -0.1254022576854955,
+      "cagr_net": -0.18527112773387788,
+      "ann_vol_net": 0.45757284458138653,
+      "sharpe_net": -0.21670305027066994,
+      "sortino_net": -0.2980125014210754,
+      "max_drawdown_gross": 0.6477732798609296,
+      "max_drawdown_net": 0.6850552828242987,
+      "calmar_net": -0.27044697322828437,
+      "avg_daily_traded_notional_pct": 0.09689483943477473,
+      "annualized_traded_notional": 35.36661639369277,
+      "avg_daily_oneway_turnover_pct": 0.04844741971738736,
+      "annualized_oneway_turnover": 17.683308196846387,
+      "avg_daily_unnetted_cohort_traded_pct": 0.09940069780178014,
+      "cohort_netting_fee_savings_pct": 2.520966575106409,
+      "avg_market_exposure": 0.37342714387564563,
+      "avg_cash_exposure": 0.6265728561243543,
+      "delisting_liquidations_count": 5,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.3700213338879931,
+          "ann_vol_net": 0.6553013383925337,
+          "sharpe_net": -0.26895245686484354,
+          "avg_exposure": 0.766004397693632
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.03143133307937407,
+          "ann_vol_net": 0.005454471472082135,
+          "sharpe_net": -4.735623248600785,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1A_Frozen880d__Bench_EW_14Tranche": {
+      "strategy": "P1A_Frozen880d_Bench_EW_14Tranche",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.6716188878768199,
+      "cum_return_net": -0.6753313186902394,
+      "total_fee_drag_pct": 1.1302183391805887,
+      "total_fees_paid_nav_units": 0.008282335879738154,
+      "cagr_gross": -0.36990380890463936,
+      "cagr_net": -0.37286823186748586,
+      "ann_vol_net": 0.7200972335047137,
+      "sharpe_net": -0.2831625505296037,
+      "sortino_net": -0.38986105071132604,
+      "max_drawdown_gross": 0.8506457569466828,
+      "max_drawdown_net": 0.8516247535111368,
+      "calmar_net": -0.4378316040371058,
+      "avg_daily_traded_notional_pct": 0.006301785136757436,
+      "annualized_traded_notional": 2.3001515749164643,
+      "avg_daily_oneway_turnover_pct": 0.003150892568378718,
+      "annualized_oneway_turnover": 1.1500757874582321,
+      "avg_daily_unnetted_cohort_traded_pct": 0.006320962021881307,
+      "cohort_netting_fee_savings_pct": 0.303385545704693,
+      "avg_market_exposure": 0.9915648114485304,
+      "avg_cash_exposure": 0.008435188551469639,
+      "delisting_liquidations_count": 12,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.42462199777480103,
+          "ann_vol_net": 0.759054652601197,
+          "sharpe_net": -0.23253921032042918,
+          "avg_exposure": 0.9944300144077584
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.43572976364381744,
+          "ann_vol_net": 0.6809722413793327,
+          "sharpe_net": -0.33769782836617124,
+          "avg_exposure": 0.9888393744873136
+        }
+      }
+    },
+    "P1A_Frozen880d__Bench_EW_Daily": {
+      "strategy": "P1A_Frozen880d_Bench_EW_Daily",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.6501468023345576,
+      "cum_return_net": -0.6619904545470834,
+      "total_fee_drag_pct": 3.3850153765736857,
+      "total_fees_paid_nav_units": 0.024976604792714796,
+      "cagr_gross": -0.3531310741245457,
+      "cagr_net": -0.3623056309977487,
+      "ann_vol_net": 0.7245043918602816,
+      "sharpe_net": -0.25384542990058045,
+      "sortino_net": -0.349999449873607,
+      "max_drawdown_gross": 0.8514079812575024,
+      "max_drawdown_net": 0.8546076296283381,
+      "calmar_net": -0.42394382923460733,
+      "avg_daily_traded_notional_pct": 0.01939567513011751,
+      "annualized_traded_notional": 7.079421422492891,
+      "avg_daily_oneway_turnover_pct": 0.009697837565058756,
+      "annualized_oneway_turnover": 3.5397107112464457,
+      "avg_daily_unnetted_cohort_traded_pct": 0.019402343879370954,
+      "cohort_netting_fee_savings_pct": 0.03437084351717301,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 12,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.44161012283695344,
+          "ann_vol_net": 0.7612394594459007,
+          "sharpe_net": -0.262664396607344,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.394671072530533,
+          "ann_vol_net": 0.6877418050516564,
+          "sharpe_net": -0.24523173207698176,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P1A_Frozen880d__Bench_EW_Matched_E1": {
+      "strategy": "P1A_Frozen880d_Bench_EW_Matched_E1",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": -0.4210999787885764,
+      "cum_return_net": -0.4870670348179261,
+      "total_fee_drag_pct": 11.395102150835923,
+      "total_fees_paid_nav_units": 0.07734830219963518,
+      "cagr_gross": -0.20286031001346383,
+      "cagr_net": -0.24187459718238502,
+      "ann_vol_net": 0.5298652608373927,
+      "sharpe_net": -0.2523986839823361,
+      "sortino_net": -0.3432748446428552,
+      "max_drawdown_gross": 0.7227347420526306,
+      "max_drawdown_net": 0.7394350199664556,
+      "calmar_net": -0.3271073057824035,
+      "avg_daily_traded_notional_pct": 0.06859338218709843,
+      "annualized_traded_notional": 25.036584498290928,
+      "avg_daily_oneway_turnover_pct": 0.034296691093549214,
+      "annualized_oneway_turnover": 12.518292249145464,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06867820988044769,
+      "cohort_netting_fee_savings_pct": 0.12351471230384048,
+      "avg_market_exposure": 0.4848804406933869,
+      "avg_cash_exposure": 0.515119559306613,
+      "delisting_liquidations_count": 6,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": -0.4568170425887298,
+          "ann_vol_net": 0.7587994816639523,
+          "sharpe_net": -0.29734948729678357,
+          "avg_exposure": 0.9946265450120758
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.05569024546234491,
+          "ann_vol_net": 0.009273126869222386,
+          "sharpe_net": -4.995990820475695,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1A_Frozen880d__Bench_BTC_BuyHold": {
+      "strategy": "P1A_Frozen880d_Bench_BTC_BuyHold",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": 0.21852321326445656,
+      "cum_return_net": 0.2160910312020612,
+      "total_fee_drag_pct": 0.1996007984031989,
+      "total_fees_paid_nav_units": 0.001996007984031936,
+      "cagr_gross": 0.08542925383114053,
+      "cagr_net": 0.08453011275975886,
+      "ann_vol_net": 0.45380090390328287,
+      "sharpe_net": 0.4048197930696779,
+      "sortino_net": 0.6047983992838648,
+      "max_drawdown_gross": 0.5297176591351065,
+      "max_drawdown_net": 0.529717659135105,
+      "calmar_net": 0.1595757877843362,
+      "avg_daily_traded_notional_pct": 0.001134095445472691,
+      "annualized_traded_notional": 0.4139448375975322,
+      "avg_daily_oneway_turnover_pct": 0.0005670477227363455,
+      "annualized_oneway_turnover": 0.2069724187987661,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0011363636363636363,
+      "cohort_netting_fee_savings_pct": 0.19960079840318778,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": 0.4338663198966264,
+          "ann_vol_net": 0.4037530837432084,
+          "sharpe_net": 0.9596024433576673,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": -0.1518797712678447,
+          "ann_vol_net": 0.4965373133170108,
+          "sharpe_net": -0.020318682276536635,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P1A_Frozen880d__Bench_Cash": {
+      "strategy": "P1A_Frozen880d_Bench_Cash",
+      "start_exec_date": "2024-04-16",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 880,
+      "cum_return_gross": 0.0,
+      "cum_return_net": 0.0,
+      "total_fee_drag_pct": 0.0,
+      "total_fees_paid_nav_units": 0.0,
+      "cagr_gross": 0.0,
+      "cagr_net": 0.0,
+      "ann_vol_net": 0.0,
+      "sharpe_net": 0.0,
+      "sortino_net": 0.0,
+      "max_drawdown_gross": 0.0,
+      "max_drawdown_net": 0.0,
+      "calmar_net": 0.0,
+      "avg_daily_traded_notional_pct": 0.0,
+      "annualized_traded_notional": 0.0,
+      "avg_daily_oneway_turnover_pct": 0.0,
+      "annualized_oneway_turnover": 0.0,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0,
+      "cohort_netting_fee_savings_pct": 0.0,
+      "avg_market_exposure": 0.0,
+      "avg_cash_exposure": 1.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 429,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 451,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__M3_Q5_Unhedged": {
+      "strategy": "P1B_LegacyBridged766d_M3_Q5_Unhedged",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.25041823806694197,
+      "cum_return_net": -0.31656417428780814,
+      "total_fee_drag_pct": 8.824394684544345,
+      "total_fees_paid_nav_units": 0.1099399079672483,
+      "cagr_gross": -0.12833201482032308,
+      "cagr_net": -0.1658709285639992,
+      "ann_vol_net": 0.7316983095771634,
+      "sharpe_net": 0.12101894762077053,
+      "sortino_net": 0.17092806250088957,
+      "max_drawdown_gross": 0.8105886314485042,
+      "max_drawdown_net": 0.8220992590799425,
+      "calmar_net": -0.20176508704026164,
+      "avg_daily_traded_notional_pct": 0.06010745463069159,
+      "annualized_traded_notional": 21.93922094020243,
+      "avg_daily_oneway_turnover_pct": 0.030053727315345793,
+      "annualized_oneway_turnover": 10.969610470101214,
+      "avg_daily_unnetted_cohort_traded_pct": 0.05971186169999695,
+      "cohort_netting_fee_savings_pct": -0.6625030930741627,
+      "avg_market_exposure": 0.9901587156917222,
+      "avg_cash_exposure": 0.009841284308277902,
+      "delisting_liquidations_count": 5,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.06991905890823147,
+          "ann_vol_net": 0.7867924234193451,
+          "sharpe_net": 0.30861482928856476,
+          "avg_exposure": 0.9979305096647326
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.265186721372934,
+          "ann_vol_net": 0.6742419652296636,
+          "sharpe_net": -0.08925478350398787,
+          "avg_exposure": 0.9826659091946659
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__M3_D10_Unhedged": {
+      "strategy": "P1B_LegacyBridged766d_M3_D10_Unhedged",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.1592642675972742,
+      "cum_return_net": -0.24069884738505187,
+      "total_fee_drag_pct": 9.686086294221663,
+      "total_fees_paid_nav_units": 0.12113756380480002,
+      "cagr_gross": -0.07933813134660406,
+      "cagr_net": -0.12296456000801637,
+      "ann_vol_net": 0.7061139390221914,
+      "sharpe_net": 0.16877001434166902,
+      "sortino_net": 0.2409121165972716,
+      "max_drawdown_gross": 0.7876573142293924,
+      "max_drawdown_net": 0.8025146591782011,
+      "calmar_net": -0.1532240671266189,
+      "avg_daily_traded_notional_pct": 0.06622892997132838,
+      "annualized_traded_notional": 24.17355943953486,
+      "avg_daily_oneway_turnover_pct": 0.03311446498566419,
+      "annualized_oneway_turnover": 12.08677971976743,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06552468956773623,
+      "cohort_netting_fee_savings_pct": -1.0747710645224062,
+      "avg_market_exposure": 0.9897268999276377,
+      "avg_cash_exposure": 0.010273100072362278,
+      "delisting_liquidations_count": 3,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.000586786559314989,
+          "ann_vol_net": 0.7549557649891078,
+          "sharpe_net": 0.378582008785095,
+          "avg_exposure": 0.9969060010284798
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.24025303807931353,
+          "ann_vol_net": 0.6554793699844975,
+          "sharpe_net": -0.06329556506891375,
+          "avg_exposure": 0.9828055101483645
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__M3_Q5_E1_BTC_EMA50": {
+      "strategy": "P1B_LegacyBridged766d_M3_Q5_E1_BTC_EMA50",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.02394715954041826,
+      "cum_return_net": -0.1565526745248672,
+      "total_fee_drag_pct": 13.585887985647583,
+      "total_fees_paid_nav_units": 0.1413651946269398,
+      "cagr_gross": -0.011483260952270036,
+      "cagr_net": -0.07792441242769621,
+      "ann_vol_net": 0.5512323682915145,
+      "sharpe_net": 0.1316730078422918,
+      "sortino_net": 0.18500994180831887,
+      "max_drawdown_gross": 0.6908944798325773,
+      "max_drawdown_net": 0.7153498650653237,
+      "calmar_net": -0.10893188946164178,
+      "avg_daily_traded_notional_pct": 0.09512374640111416,
+      "annualized_traded_notional": 34.72016743640667,
+      "avg_daily_oneway_turnover_pct": 0.04756187320055708,
+      "annualized_oneway_turnover": 17.360083718203335,
+      "avg_daily_unnetted_cohort_traded_pct": 0.09500037078135341,
+      "cohort_netting_fee_savings_pct": -0.12986856656034274,
+      "avg_market_exposure": 0.4901195507962731,
+      "avg_cash_exposure": 0.5098804492037269,
+      "delisting_liquidations_count": 2,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.11326381050965861,
+          "ann_vol_net": 0.7866731991830723,
+          "sharpe_net": 0.24966481534458912,
+          "avg_exposure": 0.9984882338030457
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.0488181992888862,
+          "ann_vol_net": 0.009358974358974283,
+          "sharpe_net": -4.999999999999999,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__M3_Q5_E2_Dual_Breadth": {
+      "strategy": "P1B_LegacyBridged766d_M3_Q5_E2_Dual_Breadth",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.14855477911515513,
+      "cum_return_net": 0.0026726695440213444,
+      "total_fee_drag_pct": 12.701621869189273,
+      "total_fees_paid_nav_units": 0.14367686080310754,
+      "cagr_gross": 0.0682240953501776,
+      "cagr_net": 0.0012726408109138276,
+      "ann_vol_net": 0.44620465567794154,
+      "sharpe_net": 0.22742126093286602,
+      "sortino_net": 0.324037977829858,
+      "max_drawdown_gross": 0.5799622447022705,
+      "max_drawdown_net": 0.611325767996438,
+      "calmar_net": 0.002081771908756254,
+      "avg_daily_traded_notional_pct": 0.08854137132581348,
+      "annualized_traded_notional": 32.31760053392192,
+      "avg_daily_oneway_turnover_pct": 0.04427068566290674,
+      "annualized_oneway_turnover": 16.15880026696096,
+      "avg_daily_unnetted_cohort_traded_pct": 0.09016325472476859,
+      "cohort_netting_fee_savings_pct": 1.7988296938770132,
+      "avg_market_exposure": 0.3903952746010127,
+      "avg_cash_exposure": 0.6096047253989872,
+      "delisting_liquidations_count": 2,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.031670218167112685,
+          "ann_vol_net": 0.6367750296219792,
+          "sharpe_net": 0.3680885885674684,
+          "avg_exposure": 0.7953265434690844
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.028107381712157653,
+          "ann_vol_net": 0.005634918623902238,
+          "sharpe_net": -4.732193996345279,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__Bench_EW_14Tranche": {
+      "strategy": "P1B_LegacyBridged766d_Bench_EW_14Tranche",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.4921552292656127,
+      "cum_return_net": -0.49732449070584184,
+      "total_fee_drag_pct": 1.0178642344410904,
+      "total_fees_paid_nav_units": 0.010238120056903872,
+      "cagr_gross": -0.2759302064500677,
+      "cagr_net": -0.279451511045978,
+      "ann_vol_net": 0.7270512707449746,
+      "sharpe_net": -0.08197176549027894,
+      "sortino_net": -0.11294138047533366,
+      "max_drawdown_gross": 0.8506457569466825,
+      "max_drawdown_net": 0.8516247535111373,
+      "calmar_net": -0.3281392536957574,
+      "avg_daily_traded_notional_pct": 0.00654173790736821,
+      "annualized_traded_notional": 2.387734336189397,
+      "avg_daily_oneway_turnover_pct": 0.003270868953684105,
+      "annualized_oneway_turnover": 1.1938671680946984,
+      "avg_daily_unnetted_cohort_traded_pct": 0.006552859282097136,
+      "cohort_netting_fee_savings_pct": 0.1697178933677157,
+      "avg_market_exposure": 0.9906216571058265,
+      "avg_cash_exposure": 0.009378342894173407,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.23119901538250487,
+          "ann_vol_net": 0.7831807918381913,
+          "sharpe_net": 0.07394877602498469,
+          "avg_exposure": 0.9988020990752305
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.3461565224916353,
+          "ann_vol_net": 0.6684356974668355,
+          "sharpe_net": -0.2586519556279011,
+          "avg_exposure": 0.982734872027632
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__Bench_EW_Daily": {
+      "strategy": "P1B_LegacyBridged766d_Bench_EW_Daily",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.44367331436254054,
+      "cum_return_net": -0.460299998235875,
+      "total_fee_drag_pct": 2.988656065170381,
+      "total_fees_paid_nav_units": 0.03264072547414549,
+      "cagr_gross": -0.24377790666011379,
+      "cagr_net": -0.25463279901793534,
+      "ann_vol_net": 0.7349519036285517,
+      "sharpe_net": -0.027172629211755422,
+      "sortino_net": -0.03761034543041146,
+      "max_drawdown_gross": 0.8514079812575043,
+      "max_drawdown_net": 0.8546076296283395,
+      "calmar_net": -0.29795287356453004,
+      "avg_daily_traded_notional_pct": 0.019655711708813545,
+      "annualized_traded_notional": 7.174334773716944,
+      "avg_daily_oneway_turnover_pct": 0.009827855854406773,
+      "annualized_oneway_turnover": 3.587167386858472,
+      "avg_daily_unnetted_cohort_traded_pct": 0.019662762839830154,
+      "cohort_netting_fee_savings_pct": 0.035860326822056976,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.24721642740277405,
+          "ann_vol_net": 0.7840131268968703,
+          "sharpe_net": 0.04917981613948575,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.28306086714661627,
+          "ann_vol_net": 0.6843167435307083,
+          "sharpe_net": -0.1116409339470408,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__Bench_EW_Matched_E1": {
+      "strategy": "P1B_LegacyBridged766d_Bench_EW_Matched_E1",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.2272760691449217,
+      "cum_return_net": -0.30498626856868405,
+      "total_fee_drag_pct": 10.056611922179604,
+      "total_fees_paid_nav_units": 0.08620221229233149,
+      "cagr_gross": -0.1156107347297769,
+      "cagr_net": -0.15916720583585853,
+      "ann_vol_net": 0.5485975441660716,
+      "sharpe_net": -0.03589484797041852,
+      "sortino_net": -0.04887032027225132,
+      "max_drawdown_gross": 0.7227347420526291,
+      "max_drawdown_net": 0.7394350199664578,
+      "calmar_net": -0.21525516311504783,
+      "avg_daily_traded_notional_pct": 0.06903877623769387,
+      "annualized_traded_notional": 25.199153326758264,
+      "avg_daily_oneway_turnover_pct": 0.03451938811884694,
+      "annualized_oneway_turnover": 12.599576663379132,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06910695882306113,
+      "cohort_netting_fee_savings_pct": 0.09866240177320851,
+      "avg_market_exposure": 0.490383682612975,
+      "avg_cash_exposure": 0.509616317387025,
+      "delisting_liquidations_count": 5,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.26932604012383676,
+          "ann_vol_net": 0.7829619483641561,
+          "sharpe_net": 0.010736786319840284,
+          "avg_exposure": 0.9990263321317522
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.048804570031331984,
+          "ann_vol_net": 0.009356307491235082,
+          "sharpe_net": -4.9999947530228885,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__Bench_BTC_BuyHold": {
+      "strategy": "P1B_LegacyBridged766d_Bench_BTC_BuyHold",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.4016589835338704,
+      "cum_return_net": 0.39886126101183406,
+      "total_fee_drag_pct": 0.1996007984031989,
+      "total_fees_paid_nav_units": 0.001996007984031936,
+      "cagr_gross": 0.17456019354901842,
+      "cagr_net": 0.1734424846288154,
+      "ann_vol_net": 0.4496237470247802,
+      "sharpe_net": 0.57971091263689,
+      "sortino_net": 0.8721543394217731,
+      "max_drawdown_gross": 0.529717659135106,
+      "max_drawdown_net": 0.5297176591351065,
+      "calmar_net": 0.32742439606790275,
+      "avg_daily_traded_notional_pct": 0.001302877274172282,
+      "annualized_traded_notional": 0.47555020507288287,
+      "avg_daily_oneway_turnover_pct": 0.000651438637086141,
+      "annualized_oneway_turnover": 0.23777510253644144,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0013054830287206266,
+      "cohort_netting_fee_savings_pct": 0.19960079840321,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.5288162386360189,
+          "ann_vol_net": 0.4042680020631733,
+          "sharpe_net": 1.2199816506427186,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.08500366122492342,
+          "ann_vol_net": 0.48910079399233325,
+          "sharpe_net": 0.07452841921611565,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P1B_LegacyBridged766d__Bench_Cash": {
+      "strategy": "P1B_LegacyBridged766d_Bench_Cash",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.0,
+      "cum_return_net": 0.0,
+      "total_fee_drag_pct": 0.0,
+      "total_fees_paid_nav_units": 0.0,
+      "cagr_gross": 0.0,
+      "cagr_net": 0.0,
+      "ann_vol_net": 0.0,
+      "sharpe_net": 0.0,
+      "sortino_net": 0.0,
+      "max_drawdown_gross": 0.0,
+      "max_drawdown_net": 0.0,
+      "calmar_net": 0.0,
+      "avg_daily_traded_notional_pct": 0.0,
+      "annualized_traded_notional": 0.0,
+      "avg_daily_oneway_turnover_pct": 0.0,
+      "annualized_oneway_turnover": 0.0,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0,
+      "cohort_netting_fee_savings_pct": 0.0,
+      "avg_market_exposure": 0.0,
+      "avg_cash_exposure": 1.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__M3_Q5_Unhedged": {
+      "strategy": "P2A_LegacyGapCash766d_M3_Q5_Unhedged",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.20252783822946285,
+      "cum_return_net": 0.14724277409019115,
+      "total_fee_drag_pct": 4.5978042300909845,
+      "total_fees_paid_nav_units": 0.052403271386383024,
+      "cagr_gross": 0.09185618426773146,
+      "cagr_net": 0.06764247424229941,
+      "ann_vol_net": 0.4216628387335515,
+      "sharpe_net": 0.3634646354017209,
+      "sortino_net": 0.5648066917282525,
+      "max_drawdown_gross": 0.4730343684996738,
+      "max_drawdown_net": 0.48155744174109505,
+      "calmar_net": 0.14046605530117998,
+      "avg_daily_traded_notional_pct": 0.03062043056527385,
+      "annualized_traded_notional": 11.176457156324956,
+      "avg_daily_oneway_turnover_pct": 0.015310215282636925,
+      "annualized_oneway_turnover": 5.588228578162478,
+      "avg_daily_unnetted_cohort_traded_pct": 0.030373823825532553,
+      "cohort_netting_fee_savings_pct": -0.8119054787365743,
+      "avg_market_exposure": 0.44053913313030235,
+      "avg_cash_exposure": 0.5594608668696976,
+      "delisting_liquidations_count": 3,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.08781871608867431,
+          "ann_vol_net": 0.4585706406598663,
+          "sharpe_net": 0.4033941487023632,
+          "avg_exposure": 0.40592313218812925
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": 0.05462680235469719,
+          "ann_vol_net": 0.3827179933149297,
+          "sharpe_net": 0.32053157037822233,
+          "avg_exposure": 0.4739125083976282
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__M3_D10_Unhedged": {
+      "strategy": "P2A_LegacyGapCash766d_M3_D10_Unhedged",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.26582457123776093,
+      "cum_return_net": 0.2041614842018824,
+      "total_fee_drag_pct": 4.8720679954569635,
+      "total_fees_paid_nav_units": 0.05663680438625987,
+      "cagr_gross": 0.11887383180625344,
+      "cagr_net": 0.0925627262772113,
+      "ann_vol_net": 0.3987307741212158,
+      "sharpe_net": 0.41888464731109776,
+      "sortino_net": 0.6510991021373216,
+      "max_drawdown_gross": 0.4335860066157396,
+      "max_drawdown_net": 0.44416779906807063,
+      "calmar_net": 0.20839585055787815,
+      "avg_daily_traded_notional_pct": 0.03245780977093745,
+      "annualized_traded_notional": 11.84710056639217,
+      "avg_daily_oneway_turnover_pct": 0.016228904885468725,
+      "annualized_oneway_turnover": 5.923550283196085,
+      "avg_daily_unnetted_cohort_traded_pct": 0.03211174648104085,
+      "cohort_netting_fee_savings_pct": -1.0776844233648886,
+      "avg_market_exposure": 0.4402930011943928,
+      "avg_cash_exposure": 0.5597069988056073,
+      "delisting_liquidations_count": 2,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.10495134275899809,
+          "ann_vol_net": 0.433179792306359,
+          "sharpe_net": 0.43622770145150863,
+          "avg_exposure": 0.4055060903112838
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": 0.08978688708152949,
+          "ann_vol_net": 0.3624279194825185,
+          "sharpe_net": 0.4024719332990618,
+          "avg_exposure": 0.4738311511740055
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__M3_Q5_E1_BTC_EMA50": {
+      "strategy": "P2A_LegacyGapCash766d_M3_Q5_E1_BTC_EMA50",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.11270698912732424,
+      "cum_return_net": 0.04195288703175981,
+      "total_fee_drag_pct": 6.359106983237018,
+      "total_fees_paid_nav_units": 0.060332070408171935,
+      "cagr_gross": 0.05220538315403922,
+      "cagr_net": 0.019775642429521234,
+      "ann_vol_net": 0.3211591712586249,
+      "sharpe_net": 0.21866299285441856,
+      "sortino_net": 0.3472869683241705,
+      "max_drawdown_gross": 0.36357431593818273,
+      "max_drawdown_net": 0.38312487924740424,
+      "calmar_net": 0.05161670123946987,
+      "avg_daily_traded_notional_pct": 0.042805069531551714,
+      "annualized_traded_notional": 15.623850379016375,
+      "avg_daily_oneway_turnover_pct": 0.021402534765775857,
+      "annualized_oneway_turnover": 7.811925189508187,
+      "avg_daily_unnetted_cohort_traded_pct": 0.04277437431055481,
+      "cohort_netting_fee_savings_pct": -0.07176077147044158,
+      "avg_market_exposure": 0.19942747231401847,
+      "avg_cash_exposure": 0.8005725276859816,
+      "delisting_liquidations_count": 1,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.06302302023164974,
+          "ann_vol_net": 0.45830473750614287,
+          "sharpe_net": 0.3545259636024487,
+          "avg_exposure": 0.40628043561845256
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.019820956648050503,
+          "ann_vol_net": 0.006039536623769147,
+          "sharpe_net": -3.0992358990394293,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__M3_Q5_E2_Dual_Breadth": {
+      "strategy": "P2A_LegacyGapCash766d_M3_Q5_E2_Dual_Breadth",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.01798903385551376,
+      "cum_return_net": -0.04297395956599459,
+      "total_fee_drag_pct": 5.988942991290647,
+      "total_fees_paid_nav_units": 0.05594080262933829,
+      "cagr_gross": 0.008531801380324389,
+      "cagr_net": -0.02071265039382253,
+      "ann_vol_net": 0.2618741891855593,
+      "sharpe_net": 0.05002931189729583,
+      "sortino_net": 0.07485305322454128,
+      "max_drawdown_gross": 0.30693507365041794,
+      "max_drawdown_net": 0.3242507399051061,
+      "calmar_net": -0.06387849847276897,
+      "avg_daily_traded_notional_pct": 0.040242499870816434,
+      "annualized_traded_notional": 14.688512452847998,
+      "avg_daily_oneway_turnover_pct": 0.020121249935408217,
+      "annualized_oneway_turnover": 7.344256226423999,
+      "avg_daily_unnetted_cohort_traded_pct": 0.040822028288043155,
+      "cohort_netting_fee_savings_pct": 1.4196463074728327,
+      "avg_market_exposure": 0.1615684644811203,
+      "avg_cash_exposure": 0.8384315355188797,
+      "delisting_liquidations_count": 1,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.03152440455307293,
+          "ann_vol_net": 0.3737529464749716,
+          "sharpe_net": 0.10228062213198093,
+          "avg_exposure": 0.32915277604398446
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.011822244222517098,
+          "ann_vol_net": 0.0037976607704818294,
+          "sharpe_net": -2.9288933103696504,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__Bench_EW_14Tranche": {
+      "strategy": "P2A_LegacyGapCash766d_Bench_EW_14Tranche",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.4921552292656127,
+      "cum_return_net": -0.49732449070584184,
+      "total_fee_drag_pct": 1.0178642344410904,
+      "total_fees_paid_nav_units": 0.010238120056903872,
+      "cagr_gross": -0.2759302064500677,
+      "cagr_net": -0.279451511045978,
+      "ann_vol_net": 0.7270512707449746,
+      "sharpe_net": -0.08197176549027894,
+      "sortino_net": -0.11294138047533366,
+      "max_drawdown_gross": 0.8506457569466825,
+      "max_drawdown_net": 0.8516247535111373,
+      "calmar_net": -0.3281392536957574,
+      "avg_daily_traded_notional_pct": 0.00654173790736821,
+      "annualized_traded_notional": 2.387734336189397,
+      "avg_daily_oneway_turnover_pct": 0.003270868953684105,
+      "annualized_oneway_turnover": 1.1938671680946984,
+      "avg_daily_unnetted_cohort_traded_pct": 0.006552859282097136,
+      "cohort_netting_fee_savings_pct": 0.1697178933677157,
+      "avg_market_exposure": 0.9906216571058265,
+      "avg_cash_exposure": 0.009378342894173407,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.23119901538250487,
+          "ann_vol_net": 0.7831807918381913,
+          "sharpe_net": 0.07394877602498469,
+          "avg_exposure": 0.9988020990752305
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.3461565224916353,
+          "ann_vol_net": 0.6684356974668355,
+          "sharpe_net": -0.2586519556279011,
+          "avg_exposure": 0.982734872027632
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__Bench_EW_Daily": {
+      "strategy": "P2A_LegacyGapCash766d_Bench_EW_Daily",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.44367331436254054,
+      "cum_return_net": -0.460299998235875,
+      "total_fee_drag_pct": 2.988656065170381,
+      "total_fees_paid_nav_units": 0.03264072547414549,
+      "cagr_gross": -0.24377790666011379,
+      "cagr_net": -0.25463279901793534,
+      "ann_vol_net": 0.7349519036285517,
+      "sharpe_net": -0.027172629211755422,
+      "sortino_net": -0.03761034543041146,
+      "max_drawdown_gross": 0.8514079812575043,
+      "max_drawdown_net": 0.8546076296283395,
+      "calmar_net": -0.29795287356453004,
+      "avg_daily_traded_notional_pct": 0.019655711708813545,
+      "annualized_traded_notional": 7.174334773716944,
+      "avg_daily_oneway_turnover_pct": 0.009827855854406773,
+      "annualized_oneway_turnover": 3.587167386858472,
+      "avg_daily_unnetted_cohort_traded_pct": 0.019662762839830154,
+      "cohort_netting_fee_savings_pct": 0.035860326822056976,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.24721642740277405,
+          "ann_vol_net": 0.7840131268968703,
+          "sharpe_net": 0.04917981613948575,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.28306086714661627,
+          "ann_vol_net": 0.6843167435307083,
+          "sharpe_net": -0.1116409339470408,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__Bench_EW_Matched_E1": {
+      "strategy": "P2A_LegacyGapCash766d_Bench_EW_Matched_E1",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": -0.2272760691449217,
+      "cum_return_net": -0.30498626856868405,
+      "total_fee_drag_pct": 10.056611922179604,
+      "total_fees_paid_nav_units": 0.08620221229233149,
+      "cagr_gross": -0.1156107347297769,
+      "cagr_net": -0.15916720583585853,
+      "ann_vol_net": 0.5485975441660716,
+      "sharpe_net": -0.03589484797041852,
+      "sortino_net": -0.04887032027225132,
+      "max_drawdown_gross": 0.7227347420526291,
+      "max_drawdown_net": 0.7394350199664578,
+      "calmar_net": -0.21525516311504783,
+      "avg_daily_traded_notional_pct": 0.06903877623769387,
+      "annualized_traded_notional": 25.199153326758264,
+      "avg_daily_oneway_turnover_pct": 0.03451938811884694,
+      "annualized_oneway_turnover": 12.599576663379132,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06910695882306113,
+      "cohort_netting_fee_savings_pct": 0.09866240177320851,
+      "avg_market_exposure": 0.490383682612975,
+      "avg_cash_exposure": 0.509616317387025,
+      "delisting_liquidations_count": 5,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": -0.26932604012383676,
+          "ann_vol_net": 0.7829619483641561,
+          "sharpe_net": 0.010736786319840284,
+          "avg_exposure": 0.9990263321317522
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.048804570031331984,
+          "ann_vol_net": 0.009356307491235082,
+          "sharpe_net": -4.9999947530228885,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__Bench_BTC_BuyHold": {
+      "strategy": "P2A_LegacyGapCash766d_Bench_BTC_BuyHold",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.4016589835338704,
+      "cum_return_net": 0.39886126101183406,
+      "total_fee_drag_pct": 0.1996007984031989,
+      "total_fees_paid_nav_units": 0.001996007984031936,
+      "cagr_gross": 0.17456019354901842,
+      "cagr_net": 0.1734424846288154,
+      "ann_vol_net": 0.4496237470247802,
+      "sharpe_net": 0.57971091263689,
+      "sortino_net": 0.8721543394217731,
+      "max_drawdown_gross": 0.529717659135106,
+      "max_drawdown_net": 0.5297176591351065,
+      "calmar_net": 0.32742439606790275,
+      "avg_daily_traded_notional_pct": 0.001302877274172282,
+      "annualized_traded_notional": 0.47555020507288287,
+      "avg_daily_oneway_turnover_pct": 0.000651438637086141,
+      "annualized_oneway_turnover": 0.23777510253644144,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0013054830287206266,
+      "cohort_netting_fee_savings_pct": 0.19960079840321,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.5288162386360189,
+          "ann_vol_net": 0.4042680020631733,
+          "sharpe_net": 1.2199816506427186,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": -0.08500366122492342,
+          "ann_vol_net": 0.48910079399233325,
+          "sharpe_net": 0.07452841921611565,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P2A_LegacyGapCash766d__Bench_Cash": {
+      "strategy": "P2A_LegacyGapCash766d_Bench_Cash",
+      "start_exec_date": "2024-08-08",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 766,
+      "cum_return_gross": 0.0,
+      "cum_return_net": 0.0,
+      "total_fee_drag_pct": 0.0,
+      "total_fees_paid_nav_units": 0.0,
+      "cagr_gross": 0.0,
+      "cagr_net": 0.0,
+      "ann_vol_net": 0.0,
+      "sharpe_net": 0.0,
+      "sortino_net": 0.0,
+      "max_drawdown_gross": 0.0,
+      "max_drawdown_net": 0.0,
+      "calmar_net": 0.0,
+      "avg_daily_traded_notional_pct": 0.0,
+      "annualized_traded_notional": 0.0,
+      "avg_daily_oneway_turnover_pct": 0.0,
+      "annualized_oneway_turnover": 0.0,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0,
+      "cohort_netting_fee_savings_pct": 0.0,
+      "avg_market_exposure": 0.0,
+      "avg_cash_exposure": 1.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 376,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 390,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2B_Inception1081d__M3_Q5_Unhedged": {
+      "strategy": "P2B_Inception1081d_M3_Q5_Unhedged",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": -0.3640040092905068,
+      "cum_return_net": -0.42206648389006984,
+      "total_fee_drag_pct": 9.129188558520108,
+      "total_fees_paid_nav_units": 0.08281572795874109,
+      "cagr_gross": -0.14170554445481642,
+      "cagr_net": -0.16900580591633196,
+      "ann_vol_net": 0.6143794946675096,
+      "sharpe_net": 0.007353603661453395,
+      "sortino_net": 0.010431724071699948,
+      "max_drawdown_gross": 0.726313106359708,
+      "max_drawdown_net": 0.7404202958251506,
+      "calmar_net": -0.22825658192957274,
+      "avg_daily_traded_notional_pct": 0.044141166026390136,
+      "annualized_traded_notional": 16.1115255996324,
+      "avg_daily_oneway_turnover_pct": 0.022070583013195068,
+      "annualized_oneway_turnover": 8.0557627998162,
+      "avg_daily_unnetted_cohort_traded_pct": 0.04387684614503862,
+      "cohort_netting_fee_savings_pct": -0.6024131280488731,
+      "avg_market_exposure": 0.8074083768477087,
+      "avg_cash_exposure": 0.19259162315229134,
+      "delisting_liquidations_count": 9,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": -0.031586232254400715,
+          "ann_vol_net": 0.5780882200513704,
+          "sharpe_net": 0.2573055846857412,
+          "avg_exposure": 0.6893191275444226
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.40321633648877164,
+          "ann_vol_net": 0.6597469808503719,
+          "sharpe_net": -0.28605188974449225,
+          "avg_exposure": 0.9656275225592542
+        }
+      }
+    },
+    "P2B_Inception1081d__M3_D10_Unhedged": {
+      "strategy": "P2B_Inception1081d_M3_D10_Unhedged",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": -0.35689211891041095,
+      "cum_return_net": -0.420824496964039,
+      "total_fee_drag_pct": 9.940558618105266,
+      "total_fees_paid_nav_units": 0.09235757088619287,
+      "cagr_gross": -0.13847680666011597,
+      "cagr_net": -0.16840325261024103,
+      "ann_vol_net": 0.5822198012793992,
+      "sharpe_net": -0.02493365726001587,
+      "sortino_net": -0.03564901064759175,
+      "max_drawdown_gross": 0.699075799704627,
+      "max_drawdown_net": 0.7164288344280823,
+      "calmar_net": -0.23505928923795427,
+      "avg_daily_traded_notional_pct": 0.04835878638526265,
+      "annualized_traded_notional": 17.650957030620866,
+      "avg_daily_oneway_turnover_pct": 0.024179393192631324,
+      "annualized_oneway_turnover": 8.825478515310433,
+      "avg_daily_unnetted_cohort_traded_pct": 0.047887333144755725,
+      "cohort_netting_fee_savings_pct": -0.9845051071893929,
+      "avg_market_exposure": 0.8078163889400631,
+      "avg_cash_exposure": 0.19218361105993687,
+      "delisting_liquidations_count": 4,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 0.11411804277745308,
+          "ann_vol_net": 0.5314471574352864,
+          "sharpe_net": 0.38560378674017814,
+          "avg_exposure": 0.6898566771133938
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.48014888836007075,
+          "ann_vol_net": 0.6436809843280432,
+          "sharpe_net": -0.47932912501296454,
+          "avg_exposure": 0.9658619768636743
+        }
+      }
+    },
+    "P2B_Inception1081d__M3_Q5_E1_BTC_EMA50": {
+      "strategy": "P2B_Inception1081d_M3_Q5_E1_BTC_EMA50",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": 0.01823768350602739,
+      "cum_return_net": -0.13334877238084053,
+      "total_fee_drag_pct": 14.887246704840463,
+      "total_fees_paid_nav_units": 0.1469400028650501,
+      "cagr_gross": 0.006121137879316008,
+      "cagr_net": -0.04717503659832201,
+      "ann_vol_net": 0.4373953057047975,
+      "sharpe_net": 0.10896940530980354,
+      "sortino_net": 0.1568739546351378,
+      "max_drawdown_gross": 0.5535222370645846,
+      "max_drawdown_net": 0.5931032639787577,
+      "calmar_net": -0.07953933060805345,
+      "avg_daily_traded_notional_pct": 0.07442882862727461,
+      "annualized_traded_notional": 27.16652244895523,
+      "avg_daily_oneway_turnover_pct": 0.037214414313637305,
+      "annualized_oneway_turnover": 13.583261224477615,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0743719692447724,
+      "cohort_netting_fee_savings_pct": -0.07645270533991333,
+      "avg_market_exposure": 0.3947942337773174,
+      "avg_cash_exposure": 0.6052057662226825,
+      "delisting_liquidations_count": 3,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": -0.0822229002895476,
+          "ann_vol_net": 0.5779373837951145,
+          "sharpe_net": 0.20244595520433714,
+          "avg_exposure": 0.6894548735271085
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.05570619718821068,
+          "ann_vol_net": 0.009172473362830674,
+          "sharpe_net": -4.932008364905206,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2B_Inception1081d__M3_Q5_E2_Dual_Breadth": {
+      "strategy": "P2B_Inception1081d_M3_Q5_E2_Dual_Breadth",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": 0.24745702048024398,
+      "cum_return_net": 0.07235269148498813,
+      "total_fee_drag_pct": 14.037080763770838,
+      "total_fees_paid_nav_units": 0.15868168028602864,
+      "cagr_gross": 0.07751437329770172,
+      "cagr_net": 0.023866930355319393,
+      "ann_vol_net": 0.34595023312497225,
+      "sharpe_net": 0.24132827525019623,
+      "sortino_net": 0.3528718433204113,
+      "max_drawdown_gross": 0.45043819800194757,
+      "max_drawdown_net": 0.5011395238606895,
+      "calmar_net": 0.04762532033285425,
+      "avg_daily_traded_notional_pct": 0.06986431918147344,
+      "annualized_traded_notional": 25.500476501237806,
+      "avg_daily_oneway_turnover_pct": 0.03493215959073672,
+      "annualized_oneway_turnover": 12.750238250618903,
+      "avg_daily_unnetted_cohort_traded_pct": 0.07121176314465497,
+      "cohort_netting_fee_savings_pct": 1.8921648667010404,
+      "avg_market_exposure": 0.3045803056789248,
+      "avg_cash_exposure": 0.6954196943210752,
+      "delisting_liquidations_count": 3,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 0.10732838568118619,
+          "ann_vol_net": 0.45710342622501926,
+          "sharpe_net": 0.3603418329820138,
+          "avg_exposure": 0.531908417510368
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.03158565665657298,
+          "ann_vol_net": 0.005413175267858001,
+          "sharpe_net": -4.681371747151815,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2B_Inception1081d__Bench_EW_14Tranche": {
+      "strategy": "P2B_Inception1081d_Bench_EW_14Tranche",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": -0.24192830781178287,
+      "cum_return_net": -0.25271021139582295,
+      "total_fee_drag_pct": 1.4219506528042491,
+      "total_fees_paid_nav_units": 0.02254606421640995,
+      "cagr_gross": -0.08928154573872527,
+      "cagr_net": -0.0936758841300549,
+      "ann_vol_net": 0.7157305246737254,
+      "sharpe_net": 0.22486292551678846,
+      "sortino_net": 0.31238695753323453,
+      "max_drawdown_gross": 0.850645756946683,
+      "max_drawdown_net": 0.8516247535111378,
+      "calmar_net": -0.10999666665845662,
+      "avg_daily_traded_notional_pct": 0.006487605894417552,
+      "annualized_traded_notional": 2.3679761514624063,
+      "avg_daily_oneway_turnover_pct": 0.003243802947208776,
+      "annualized_oneway_turnover": 1.1839880757312031,
+      "avg_daily_unnetted_cohort_traded_pct": 0.006484010047523614,
+      "cohort_netting_fee_savings_pct": -0.05545714561796533,
+      "avg_market_exposure": 0.993076010626335,
+      "avg_cash_exposure": 0.006923989373665109,
+      "delisting_liquidations_count": 13,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 0.1359908526763598,
+          "ann_vol_net": 0.7376885886721871,
+          "sharpe_net": 0.4774346932370483,
+          "avg_exposure": 0.9885391800491642
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.34216918486307824,
+          "ann_vol_net": 0.684979132622692,
+          "sharpe_net": -0.13914266484152576,
+          "avg_exposure": 0.9991545780013756
+        }
+      }
+    },
+    "P2B_Inception1081d__Bench_EW_Daily": {
+      "strategy": "P2B_Inception1081d_Bench_EW_Daily",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": -0.22673117109048546,
+      "cum_return_net": -0.2598951325199854,
+      "total_fee_drag_pct": 4.288469766943692,
+      "total_fees_paid_nav_units": 0.0713023846593652,
+      "cagr_gross": -0.08315745409937292,
+      "cagr_net": -0.09662758067060273,
+      "ann_vol_net": 0.7180239849564715,
+      "sharpe_net": 0.2221034951669389,
+      "sortino_net": 0.3082895783753575,
+      "max_drawdown_gross": 0.851407981257503,
+      "max_drawdown_net": 0.8546076296283364,
+      "calmar_net": -0.11306660193593811,
+      "avg_daily_traded_notional_pct": 0.020123596290981025,
+      "annualized_traded_notional": 7.345112646208074,
+      "avg_daily_oneway_turnover_pct": 0.010061798145490512,
+      "annualized_oneway_turnover": 3.672556323104037,
+      "avg_daily_unnetted_cohort_traded_pct": 0.020130507807141276,
+      "cohort_netting_fee_savings_pct": 0.03433354104360742,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 13,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 0.11137496873340313,
+          "ann_vol_net": 0.7400759469866757,
+          "sharpe_net": 0.4611924411763717,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.334063760385492,
+          "ann_vol_net": 0.6871635125047556,
+          "sharpe_net": -0.12247577271560452,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P2B_Inception1081d__Bench_EW_Matched_E1": {
+      "strategy": "P2B_Inception1081d_Bench_EW_Matched_E1",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": 0.1477340581656008,
+      "cum_return_net": -0.007287305372688291,
+      "total_fee_drag_pct": 13.506575085837502,
+      "total_fees_paid_nav_units": 0.18977075538682964,
+      "cagr_gross": 0.04762396335625496,
+      "cagr_net": -0.00246652336371167,
+      "ann_vol_net": 0.5582788900321466,
+      "sharpe_net": 0.2796793370695028,
+      "sortino_net": 0.38454678369392065,
+      "max_drawdown_gross": 0.7430343028900588,
+      "max_drawdown_net": 0.7684483190897391,
+      "calmar_net": -0.003209745278164413,
+      "avg_daily_traded_notional_pct": 0.06697603512832051,
+      "annualized_traded_notional": 24.446252821836985,
+      "avg_daily_oneway_turnover_pct": 0.033488017564160255,
+      "annualized_oneway_turnover": 12.223126410918493,
+      "avg_daily_unnetted_cohort_traded_pct": 0.06703429124994516,
+      "cohort_netting_fee_savings_pct": 0.08690495646090923,
+      "avg_market_exposure": 0.5661332692689036,
+      "avg_cash_exposure": 0.4338667307310965,
+      "delisting_liquidations_count": 7,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 0.06261566969432919,
+          "ann_vol_net": 0.7376092480450773,
+          "sharpe_net": 0.4240193827098268,
+          "avg_exposure": 0.988675386235355
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.06578387375665717,
+          "ann_vol_net": 0.00997389362956872,
+          "sharpe_net": -5.384725972429593,
+          "avg_exposure": 0.0
+        }
+      }
+    },
+    "P2B_Inception1081d__Bench_BTC_BuyHold": {
+      "strategy": "P2B_Inception1081d_Bench_BTC_BuyHold",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": 1.9302214385925156,
+      "cum_return_net": 1.9243726932060996,
+      "total_fee_drag_pct": 0.1996007984031989,
+      "total_fees_paid_nav_units": 0.001996007984031936,
+      "cagr_gross": 0.4376364825940082,
+      "cagr_net": 0.43666694236612313,
+      "ann_vol_net": 0.47000443985803514,
+      "sharpe_net": 1.0051057269634758,
+      "sortino_net": 1.5406520711090936,
+      "max_drawdown_gross": 0.529717659135106,
+      "max_drawdown_net": 0.5297176591351068,
+      "calmar_net": 0.8243390320026113,
+      "avg_daily_traded_notional_pct": 0.0009232229343348455,
+      "annualized_traded_notional": 0.3369763710322186,
+      "avg_daily_oneway_turnover_pct": 0.00046161146716742276,
+      "annualized_oneway_turnover": 0.1684881855161093,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0009250693802035153,
+      "cohort_netting_fee_savings_pct": 0.19960079840321,
+      "avg_market_exposure": 1.0,
+      "avg_cash_exposure": 0.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 2.237374617048592,
+          "ann_vol_net": 0.44951326087503746,
+          "sharpe_net": 1.7651347786317648,
+          "avg_exposure": 1.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": -0.09668387532112332,
+          "ann_vol_net": 0.49524127380037763,
+          "sharpe_net": 0.08532470690750332,
+          "avg_exposure": 1.0
+        }
+      }
+    },
+    "P2B_Inception1081d__Bench_Cash": {
+      "strategy": "P2B_Inception1081d_Bench_Cash",
+      "start_exec_date": "2023-09-28",
+      "end_exec_date": "2026-09-12",
+      "elapsed_calendar_days": 1081,
+      "cum_return_gross": 0.0,
+      "cum_return_net": 0.0,
+      "total_fee_drag_pct": 0.0,
+      "total_fees_paid_nav_units": 0.0,
+      "cagr_gross": 0.0,
+      "cagr_net": 0.0,
+      "ann_vol_net": 0.0,
+      "sharpe_net": 0.0,
+      "sortino_net": 0.0,
+      "max_drawdown_gross": 0.0,
+      "max_drawdown_net": 0.0,
+      "calmar_net": 0.0,
+      "avg_daily_traded_notional_pct": 0.0,
+      "annualized_traded_notional": 0.0,
+      "avg_daily_oneway_turnover_pct": 0.0,
+      "annualized_oneway_turnover": 0.0,
+      "avg_daily_unnetted_cohort_traded_pct": 0.0,
+      "cohort_netting_fee_savings_pct": 0.0,
+      "avg_market_exposure": 0.0,
+      "avg_cash_exposure": 1.0,
+      "delisting_liquidations_count": 0,
+      "unresolved_terminal_events": 0,
+      "regime_breakdown": {
+        "bull_btc_ge_ema50": {
+          "days": 619,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        },
+        "bear_btc_lt_ema50": {
+          "days": 462,
+          "cum_return_net": 0.0,
+          "ann_vol_net": 0.0,
+          "sharpe_net": 0.0,
+          "avg_exposure": 0.0
+        }
+      }
+    }
+  },
+  "p3_fold_simulation_breakdown": [
+    {
+      "fold_index": 0,
+      "test_window": "2024-04-15 -> 2024-07-13",
+      "mean_rank_ic_exec_14d": -0.03589215405223134,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": -0.26717072805205433,
+        "sharpe_net": -1.4917282904877274,
+        "max_drawdown_net": 0.4258130985689451,
+        "avg_exposure": 0.9272818785548695
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": -0.14243248826124622,
+        "sharpe_net": -1.3385394451263815,
+        "max_drawdown_net": 0.1975968731882003,
+        "avg_exposure": 0.3682539682539682
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": -0.23716446180777284,
+        "sharpe_net": -1.5189551561232237,
+        "max_drawdown_net": 0.3868402050219337,
+        "avg_exposure": 0.9260660499142506
+      }
+    },
+    {
+      "fold_index": 1,
+      "test_window": "2024-07-14 -> 2024-10-11",
+      "mean_rank_ic_exec_14d": -0.03222523161199118,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": -0.03438941577068044,
+        "sharpe_net": 0.06640824465428564,
+        "max_drawdown_net": 0.3068226398557881,
+        "avg_exposure": 0.9985653814035345
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": -0.20710656260137572,
+        "sharpe_net": -2.335957016887235,
+        "max_drawdown_net": 0.2943513947027453,
+        "avg_exposure": 0.48820597832310253
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": -0.04617495626846013,
+        "sharpe_net": 0.031014969520781702,
+        "max_drawdown_net": 0.31355129664631987,
+        "avg_exposure": 0.9982507258975937
+      }
+    },
+    {
+      "fold_index": 2,
+      "test_window": "2024-10-12 -> 2025-01-09",
+      "mean_rank_ic_exec_14d": 0.12372319986413266,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": 0.8505606479740639,
+        "sharpe_net": 3.3803534324123987,
+        "max_drawdown_net": 0.2862639397342488,
+        "avg_exposure": 1.0
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": 0.7842428211031247,
+        "sharpe_net": 3.210804386962474,
+        "max_drawdown_net": 0.2870657118781669,
+        "avg_exposure": 0.9777777777777777
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": 0.5689633798164917,
+        "sharpe_net": 2.4164456028553007,
+        "max_drawdown_net": 0.34047269145605497,
+        "avg_exposure": 0.9990892609125228
+      }
+    },
+    {
+      "fold_index": 3,
+      "test_window": "2025-01-10 -> 2025-04-09",
+      "mean_rank_ic_exec_14d": 0.0045403104385921605,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": -0.44527565534418667,
+        "sharpe_net": -2.3394984694154797,
+        "max_drawdown_net": 0.5502958238371891,
+        "avg_exposure": 0.9992558541850122
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": -0.2537627508501312,
+        "sharpe_net": -2.452256262154894,
+        "max_drawdown_net": 0.3538790700210501,
+        "avg_exposure": 0.2770336319627899
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": -0.508865367829463,
+        "sharpe_net": -2.8381855016598436,
+        "max_drawdown_net": 0.5900264157723563,
+        "avg_exposure": 0.9991322385876737
+      }
+    },
+    {
+      "fold_index": 4,
+      "test_window": "2025-04-10 -> 2025-07-08",
+      "mean_rank_ic_exec_14d": 0.10813812036683021,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": 0.3087470035265234,
+        "sharpe_net": 1.9095672539875275,
+        "max_drawdown_net": 0.30964147678481485,
+        "avg_exposure": 0.9984643601133876
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": 0.10252739730554494,
+        "sharpe_net": 0.9301172973484803,
+        "max_drawdown_net": 0.3094932003924983,
+        "avg_exposure": 0.8555555555555555
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": 0.1935929837331105,
+        "sharpe_net": 1.3550344431097683,
+        "max_drawdown_net": 0.317208493571196,
+        "avg_exposure": 0.9981814411361092
+      }
+    },
+    {
+      "fold_index": 5,
+      "test_window": "2025-07-09 -> 2025-10-06",
+      "mean_rank_ic_exec_14d": 0.16515856739891335,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": 0.2970009058793557,
+        "sharpe_net": 2.101901897876263,
+        "max_drawdown_net": 0.16223871454117056,
+        "avg_exposure": 1.0
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": 0.1404550849784052,
+        "sharpe_net": 1.3898916646655537,
+        "max_drawdown_net": 0.18396806940730415,
+        "avg_exposure": 0.6888888888888889
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": 0.1299768711049376,
+        "sharpe_net": 1.0800556580374505,
+        "max_drawdown_net": 0.21268104390586146,
+        "avg_exposure": 0.9990461284106661
+      }
+    },
+    {
+      "fold_index": 6,
+      "test_window": "2025-10-07 -> 2026-01-04",
+      "mean_rank_ic_exec_14d": 0.07136133021492701,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": -0.2766153118965329,
+        "sharpe_net": -1.4384351000340756,
+        "max_drawdown_net": 0.4119550970928424,
+        "avg_exposure": 0.9993056285995885
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": -0.2163482994881456,
+        "sharpe_net": -2.56640311474603,
+        "max_drawdown_net": 0.23032418741351793,
+        "avg_exposure": 0.05555555555555555
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": -0.3430206859973629,
+        "sharpe_net": -1.5441117892413871,
+        "max_drawdown_net": 0.4757783658370578,
+        "avg_exposure": 0.9992068656052596
+      }
+    },
+    {
+      "fold_index": 7,
+      "test_window": "2026-01-05 -> 2026-04-04",
+      "mean_rank_ic_exec_14d": 0.022132089004482467,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": -0.4057705856950379,
+        "sharpe_net": -2.945309532499407,
+        "max_drawdown_net": 0.42949030408147815,
+        "avg_exposure": 0.999908127451168
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": -0.17149913061525235,
+        "sharpe_net": -3.537338322446896,
+        "max_drawdown_net": 0.18045574526797362,
+        "avg_exposure": 0.13333333333333333
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": -0.38067149999333194,
+        "sharpe_net": -2.5353579237105075,
+        "max_drawdown_net": 0.4141754216565259,
+        "avg_exposure": 0.9995832727235653
+      }
+    },
+    {
+      "fold_index": 8,
+      "test_window": "2026-04-05 -> 2026-07-03",
+      "mean_rank_ic_exec_14d": 0.09962267057139029,
+      "q5_unhedged": {
+        "days": 90,
+        "cum_return_net": -0.03392335373509492,
+        "sharpe_net": -0.04957561501051717,
+        "max_drawdown_net": 0.2928921633262315,
+        "avg_exposure": 1.0
+      },
+      "q5_e1_btc_ema50": {
+        "days": 90,
+        "cum_return_net": 0.023493152082055158,
+        "sharpe_net": 0.4633654318679982,
+        "max_drawdown_net": 0.12529244802328485,
+        "avg_exposure": 0.5222222222222223
+      },
+      "ew_14tranche": {
+        "days": 90,
+        "cum_return_net": -0.07897193427534488,
+        "sharpe_net": -0.4056243883586334,
+        "max_drawdown_net": 0.33779987561559044,
+        "avg_exposure": 0.9995882477677713
+      }
+    },
+    {
+      "fold_index": 9,
+      "test_window": "2026-07-04 -> 2026-09-11",
+      "mean_rank_ic_exec_14d": -0.05965778745825472,
+      "q5_unhedged": {
+        "days": 70,
+        "cum_return_net": 0.12865571801931885,
+        "sharpe_net": 1.5337158230602475,
+        "max_drawdown_net": 0.12205558765388175,
+        "avg_exposure": 0.9965449234956095
+      },
+      "q5_e1_btc_ema50": {
+        "days": 70,
+        "cum_return_net": 0.14567586856263004,
+        "sharpe_net": 1.7908110782212092,
+        "max_drawdown_net": 0.09244231733196102,
+        "avg_exposure": 0.4822592092098952
+      },
+      "ew_14tranche": {
+        "days": 70,
+        "cum_return_net": 0.14566054128799522,
+        "sharpe_net": 1.7208551276537052,
+        "max_drawdown_net": 0.11998333952876687,
+        "avg_exposure": 0.9992007612674233
+      }
+    }
+  ],
+  "tranche_architecture_verification": {
+    "q5_unhedged": {
+      "unified_14tranche": {
+        "cum_return_net": -0.4220664838900632,
+        "fee_drag_pct": 9.129188558520108,
+        "avg_daily_traded_pct": 0.05422340963014516,
+        "avg_exposure": 0.9918277901958785,
+        "max_daily_traded_pct": 0.1414533324861289
+      },
+      "independent_cohorts": {
+        "naive_avg_14_indep_cum_return_net": -0.4288000477898134,
+        "naive_avg_14_indep_fee_drag_pct": 11.580332220918887,
+        "naive_avg_14_indep_daily_traded_pct": 0.06974271401512945,
+        "naive_avg_14_indep_exposure": 0.9926136363636363,
+        "single_cohort_max_daily_traded_pct": 1.7620110419358628
+      }
+    },
+    "q5_e1_btc_ema50": {
+      "unified_14tranche": {
+        "cum_return_net": -0.13334877238084764,
+        "fee_drag_pct": 14.887246704840463,
+        "avg_daily_traded_pct": 0.09142904971145892,
+        "avg_exposure": 0.4849688258105456,
+        "max_daily_traded_pct": 1.0
+      },
+      "independent_cohorts": {
+        "naive_avg_14_indep_cum_return_net": -0.1594572174745592,
+        "naive_avg_14_indep_fee_drag_pct": 16.008544015561775,
+        "naive_avg_14_indep_daily_traded_pct": 0.09894945167843387,
+        "naive_avg_14_indep_exposure": 0.48538961038961037,
+        "single_cohort_max_daily_traded_pct": 1.7620110419358626
+      }
+    }
+  },
+  "sensitivity_checks": {
+    "warmup_lt1_baseline_880d": {
+      "ic_exec_14d": {
+        "n_days": 880,
+        "mean_rank_ic": 0.04910710917667758,
+        "std_rank_ic": 0.1858999148573916,
+        "q_means": {
+          "1": -0.013603791189764266,
+          "2": -0.008194129646375333,
+          "3": -0.007211465378922246,
+          "4": -0.008256715120339982,
+          "5": 0.0036229414699155333
+        },
+        "q5_q1_spread": 0.0172267326596798,
+        "is_strictly_monotonic": false
+      },
+      "sim_q5": {
+        "strategy": "P3_Full880d_M3_Q5_Unhedged",
+        "start_exec_date": "2024-04-16",
+        "end_exec_date": "2026-09-12",
+        "elapsed_calendar_days": 880,
+        "cum_return_gross": -0.36400400929050325,
+        "cum_return_net": -0.4220664838900632,
+        "total_fee_drag_pct": 9.129188558520108,
+        "total_fees_paid_nav_units": 0.08281572795874093,
+        "cagr_gross": -0.17114562099301933,
+        "cagr_net": -0.2034125877219506,
+        "ann_vol_net": 0.680939011503721,
+        "sharpe_net": 0.008150265139267284,
+        "sortino_net": 0.01156185722262572,
+        "max_drawdown_gross": 0.7263131063597057,
+        "max_drawdown_net": 0.7404202958251469,
+        "calmar_net": -0.2747258399977562,
+        "avg_daily_traded_notional_pct": 0.05422340963014516,
+        "annualized_traded_notional": 19.791544515002983,
+        "avg_daily_oneway_turnover_pct": 0.02711170481507258,
+        "annualized_oneway_turnover": 9.895772257501491,
+        "avg_daily_unnetted_cohort_traded_pct": 0.05389871668498493,
+        "cohort_netting_fee_savings_pct": -0.6024131280488954,
+        "avg_market_exposure": 0.9918277901958785,
+        "avg_cash_exposure": 0.008172209804121543,
+        "delisting_liquidations_count": 9,
+        "unresolved_terminal_events": 0,
+        "regime_breakdown": {
+          "bull_btc_ge_ema50": {
+            "days": 429,
+            "cum_return_net": -0.031586232254399715,
+            "ann_vol_net": 0.6943738435291726,
+            "sharpe_net": 0.3090888480565294,
+            "avg_exposure": 0.9946119812354257
+          },
+          "bear_btc_lt_ema50": {
+            "days": 451,
+            "cum_return_net": -0.40321633648876753,
+            "ann_vol_net": 0.6677423803886312,
+            "sharpe_net": -0.28952010349744367,
+            "avg_exposure": 0.9891794133533824
+          }
+        }
+      }
+    },
+    "warmup_ge_30d": {
+      "ic_exec_14d": {
+        "n_days": 880,
+        "mean_rank_ic": 0.049594231446688265,
+        "std_rank_ic": 0.1762292626700067,
+        "q_means": {
+          "1": -0.011271495932449747,
+          "2": -0.008790627692176884,
+          "3": -0.009732045242108982,
+          "4": -0.006959277306492527,
+          "5": 0.0030452998731038843
+        },
+        "q5_q1_spread": 0.014316795805553631,
+        "is_strictly_monotonic": false
+      },
+      "sim_q5": {
+        "strategy": "Sens_Warmup30d_Q5",
+        "start_exec_date": "2024-04-16",
+        "end_exec_date": "2026-09-12",
+        "elapsed_calendar_days": 880,
+        "cum_return_gross": -0.3741365669410086,
+        "cum_return_net": -0.4308753171697085,
+        "total_fee_drag_pct": 9.065074452534816,
+        "total_fees_paid_nav_units": 0.08150657483601599,
+        "cagr_gross": -0.17664850288001188,
+        "cagr_net": -0.20847121258093537,
+        "ann_vol_net": 0.6778584423084667,
+        "sharpe_net": -0.004372697873957242,
+        "sortino_net": -0.00620196633406066,
+        "max_drawdown_gross": 0.7169234986537946,
+        "max_drawdown_net": 0.7320188136307195,
+        "calmar_net": -0.2847894189316595,
+        "avg_daily_traded_notional_pct": 0.05377250575266892,
+        "annualized_traded_notional": 19.626964599724154,
+        "avg_daily_oneway_turnover_pct": 0.02688625287633446,
+        "annualized_oneway_turnover": 9.813482299862077,
+        "avg_daily_unnetted_cohort_traded_pct": 0.053448150725508625,
+        "cohort_netting_fee_savings_pct": -0.606859213569555,
+        "avg_market_exposure": 0.9913374260847508,
+        "avg_cash_exposure": 0.008662573915249286,
+        "delisting_liquidations_count": 8,
+        "unresolved_terminal_events": 0,
+        "regime_breakdown": {
+          "bull_btc_ge_ema50": {
+            "days": 429,
+            "cum_return_net": -0.05486615884229329,
+            "ann_vol_net": 0.6889430411152994,
+            "sharpe_net": 0.27595075115973183,
+            "avg_exposure": 0.9943692921324145
+          },
+          "bear_btc_lt_ema50": {
+            "days": 451,
+            "cum_return_net": -0.3978369432490533,
+            "ann_vol_net": 0.6670015752699718,
+            "sharpe_net": -0.27979548692913125,
+            "avg_exposure": 0.9884534559418511
+          }
+        }
+      }
+    },
+    "warmup_ge_90d": {
+      "ic_exec_14d": {
+        "n_days": 880,
+        "mean_rank_ic": 0.05572221542833865,
+        "std_rank_ic": 0.18658852140553933,
+        "q_means": {
+          "1": -0.014069256048156063,
+          "2": -0.005670284337643798,
+          "3": -0.008561193482614533,
+          "4": -0.003886635475537941,
+          "5": -0.0011020167225257575
+        },
+        "q5_q1_spread": 0.012967239325630306,
+        "is_strictly_monotonic": false
+      },
+      "sim_q5": {
+        "strategy": "Sens_Warmup90d_Q5",
+        "start_exec_date": "2024-04-16",
+        "end_exec_date": "2026-09-12",
+        "elapsed_calendar_days": 880,
+        "cum_return_gross": -0.46489566836638174,
+        "cum_return_net": -0.5117737573672378,
+        "total_fee_drag_pct": 8.759818038748602,
+        "total_fees_paid_nav_units": 0.07075040396923779,
+        "cagr_gross": -0.22845069896796577,
+        "cagr_net": -0.2572399573279279,
+        "ann_vol_net": 0.6602280580372034,
+        "sharpe_net": -0.11844627387210228,
+        "sortino_net": -0.16698923040357366,
+        "max_drawdown_gross": 0.7234477409341264,
+        "max_drawdown_net": 0.7374375162487473,
+        "calmar_net": -0.34882949627580045,
+        "avg_daily_traded_notional_pct": 0.05182741341025757,
+        "annualized_traded_notional": 18.917005894744012,
+        "avg_daily_oneway_turnover_pct": 0.025913706705128783,
+        "annualized_oneway_turnover": 9.458502947372006,
+        "avg_daily_unnetted_cohort_traded_pct": 0.051516892717891,
+        "cohort_netting_fee_savings_pct": -0.6027550886405164,
+        "avg_market_exposure": 0.9909875110834023,
+        "avg_cash_exposure": 0.009012488916597736,
+        "delisting_liquidations_count": 8,
+        "unresolved_terminal_events": 0,
+        "regime_breakdown": {
+          "bull_btc_ge_ema50": {
+            "days": 429,
+            "cum_return_net": -0.17786621113007273,
+            "ann_vol_net": 0.6606477407217489,
+            "sharpe_net": 0.07995425619515487,
+            "avg_exposure": 0.9944717236621222
+          },
+          "bear_btc_lt_ema50": {
+            "days": 451,
+            "cum_return_net": -0.4061474552653317,
+            "ann_vol_net": 0.6597624467723566,
+            "sharpe_net": -0.30743388502382024,
+            "avg_exposure": 0.9876732600938882
+          }
+        }
+      }
+    },
+    "drop_up_from_365d_low_44features": {
+      "ic_exec_14d": {
+        "n_days": 880,
+        "mean_rank_ic": 0.04602115718874805,
+        "std_rank_ic": 0.18711203369899101,
+        "q_means": {
+          "1": -0.012049610553994915,
+          "2": -0.007129181453059934,
+          "3": -0.009643730673034537,
+          "4": -0.006356647440457317,
+          "5": 0.0014855790778826434
+        },
+        "q5_q1_spread": 0.013535189631877559,
+        "is_strictly_monotonic": false
+      },
+      "sim_q5": {
+        "strategy": "Sens_Drop365Low_Q5",
+        "start_exec_date": "2024-04-16",
+        "end_exec_date": "2026-09-12",
+        "elapsed_calendar_days": 880,
+        "cum_return_gross": -0.44958348148941674,
+        "cum_return_net": -0.49905773840468526,
+        "total_fee_drag_pct": 8.987958221436754,
+        "total_fees_paid_nav_units": 0.077047138690606,
+        "cagr_gross": -0.21936882836263272,
+        "cagr_net": -0.2492763216847761,
+        "ann_vol_net": 0.6865888941960199,
+        "sharpe_net": -0.07167366478094661,
+        "sortino_net": -0.1007537995794556,
+        "max_drawdown_gross": 0.7526843185247417,
+        "max_drawdown_net": 0.7648088419274668,
+        "calmar_net": -0.3259328449401178,
+        "avg_daily_traded_notional_pct": 0.05330484810776307,
+        "annualized_traded_notional": 19.45626955933352,
+        "avg_daily_oneway_turnover_pct": 0.026652424053881536,
+        "annualized_oneway_turnover": 9.72813477966676,
+        "avg_daily_unnetted_cohort_traded_pct": 0.052958883496852835,
+        "cohort_netting_fee_savings_pct": -0.6532702127883816,
+        "avg_market_exposure": 0.9913089705373981,
+        "avg_cash_exposure": 0.008691029462601946,
+        "delisting_liquidations_count": 7,
+        "unresolved_terminal_events": 0,
+        "regime_breakdown": {
+          "bull_btc_ge_ema50": {
+            "days": 429,
+            "cum_return_net": -0.09195650750631645,
+            "ann_vol_net": 0.7064387089702854,
+            "sharpe_net": 0.24000913446195782,
+            "avg_exposure": 0.9943650375213431
+          },
+          "bear_btc_lt_ema50": {
+            "days": 451,
+            "cum_return_net": -0.4483278986784859,
+            "ann_vol_net": 0.6669771073939227,
+            "sharpe_net": -0.38577202049665077,
+            "avg_exposure": 0.9884019799916944
+          }
+        }
+      }
+    },
+    "embargo_0d_pure_purge_14d": {
+      "ic_exec_14d": {
+        "n_days": 887,
+        "mean_rank_ic": 0.0423207933740516,
+        "std_rank_ic": 0.18514100859575236,
+        "q_means": {
+          "1": -0.013776400090568209,
+          "2": -0.00816938409913463,
+          "3": -0.007863019716387702,
+          "4": -0.008934749352456766,
+          "5": 0.0019972759494139907
+        },
+        "q5_q1_spread": 0.0157736760399822,
+        "is_strictly_monotonic": false
+      },
+      "sim_q5": {
+        "strategy": "Sens_Embargo0d_Q5",
+        "start_exec_date": "2024-04-09",
+        "end_exec_date": "2026-09-12",
+        "elapsed_calendar_days": 887,
+        "cum_return_gross": -0.4239566650494554,
+        "cum_return_net": -0.47668221966282753,
+        "total_fee_drag_pct": 9.153034911561075,
+        "total_fees_paid_nav_units": 0.07808439046026888,
+        "cagr_gross": -0.2030566854596606,
+        "cagr_net": -0.23392346874691805,
+        "ann_vol_net": 0.6818837481387355,
+        "sharpe_net": -0.04811930000802221,
+        "sortino_net": -0.06816640766978793,
+        "max_drawdown_gross": 0.7351138091585547,
+        "max_drawdown_net": 0.7496825415508954,
+        "calmar_net": -0.312030033756678,
+        "avg_daily_traded_notional_pct": 0.05396968871681115,
+        "annualized_traded_notional": 19.69893638163607,
+        "avg_daily_oneway_turnover_pct": 0.026984844358405573,
+        "annualized_oneway_turnover": 9.849468190818035,
+        "avg_daily_unnetted_cohort_traded_pct": 0.05356670814457984,
+        "cohort_netting_fee_savings_pct": -0.7522966898463102,
+        "avg_market_exposure": 0.9919980072068936,
+        "avg_cash_exposure": 0.008001992793106425,
+        "delisting_liquidations_count": 8,
+        "unresolved_terminal_events": 0,
+        "regime_breakdown": {
+          "bull_btc_ge_ema50": {
+            "days": 435,
+            "cum_return_net": -0.1683267151316019,
+            "ann_vol_net": 0.6945372875776383,
+            "sharpe_net": 0.1260111575173144,
+            "avg_exposure": 0.988827458666474
+          },
+          "bear_btc_lt_ema50": {
+            "days": 452,
+            "cum_return_net": -0.3707651912613962,
+            "ann_vol_net": 0.6694243622752709,
+            "sharpe_net": -0.22200753607699408,
+            "avg_exposure": 0.9950493094526515
+          }
+        }
+      }
+    }
+  },
+  "manifest": {
+    "stage1_frozen_hashes": {
+      "code_sha256": {
+        "app\\research\\features.py": "1ef22b992054a903f70e905424ca09ba0f1948666c02517bdbcd107f515dd5f9",
+        "app\\research\\universe\\providers.py": "ce5c5b38b86c7f7870ad3a141ac2bf28d48c1063d079b71708f914189345da83",
+        "app\\research\\br005_2\\data_repair.py": "61174707f60acac9830a0ec2c9ba348611f46d4642589bc48d936250e34657a9"
+      },
+      "preserved_originals_sha256": {
+        "app\\research\\br005\\study_br005.py": "049fba1bf636e86397a632dcd21fa424601ad08855153182b6b176d8a11dbbc5",
+        "app\\research\\br005\\study_br005_1.py": "93630a5c07de9ce2acd87ace15291bfbd9f8f7edd3686aa13a37f25951b65b90",
+        "br005_full_results_raw.json": "5c870799d45194f643dbf60de6a46a744376c18fbd4554746edb14114589e379",
+        "br005_1_results_raw.json": "1525e17e5527572ee7bef3905c3a1bfd5dbc9730aee3154e880c4500e94e3662"
+      },
+      "raw_parquets_count": 88,
+      "raw_parquets_aggregate_sha256": "3a9e4ee0acc9cbf4d316ac60d90d029081b257039e098b60afc38285c7a3545a",
+      "br005_2_features_count": 88,
+      "br005_2_features_aggregate_sha256": "9943dcf36826a3874fd46830c0835a96d9d6c113e5e08f30bf85daaceaf09f53",
+      "br005_2_labels_count": 88,
+      "br005_2_labels_aggregate_sha256": "a9a735cc2c2c9753f577a7aec9394b346bd5b3b3b4c51622543cf48b8be15a9b",
+      "universe_pit_v2_sha256": "2a6c0c076be095e8a756b5fcc2136e81a9e99b1b5791117c14134aa354cf99eb",
+      "exchange_verification_sha256": "9b2f15ba730946ec6a953435bf23b15f4eeb60ab81243c206320145028f26861"
+    },
+    "stage2_code_sha256": {
+      "app\\research\\br005_2\\stage1_followup.py": "42d337d4dc9e4e06c3c8275e51bb4a49499519df2b4bcec4cfe096b049c2a04d",
+      "app\\research\\br005_2\\walk_forward_v2.py": "f72d72278835964141dbfebdc2d22676be71f1ab774baf3ff22dfc6c07f2c8d1",
+      "app\\research\\br005_2\\portfolio_sim_v2.py": "58688267ce32d4616ee16e13e52bb7af4cbda2c7cd97e26ad39cd4e977d35dac",
+      "app\\research\\br005_2\\study_stage2.py": "3f667f18eb3b6772fce4ff25fd7dfd970fc9f67624d86b8589071f18176d623e"
+    },
+    "stage2_outputs_sha256": {
+      "data\\research\\BR-005.2\\stage2_outputs\\daily_equity_curves.parquet": "40f9ea6f04e7489935365ac5ca543735b016dcc2447b78f1f7656770af0b68f4",
+      "data\\research\\BR-005.2\\stage2_outputs\\daily_equity_curves.csv": "e2450a8f0386c8b6d0769983deacd8f098c55f52025b98d9a733d68499e87e58",
+      "data\\research\\BR-005.2\\stage2_outputs\\policy3_daily_predictions.parquet": "9311600529934d57f4c3fb0797210ecc7b867c9b4466490a1b23cf03e6d0f64c",
+      "data\\research\\BR-005.2\\stage2_outputs\\fold_level_evaluations.json": "f2bbabe254c2cef0dc8b2a05ded97cd7d64a101b5445c3f09d87a65dedb041b6",
+      "BR-005.2-STAGE2-PROPOSAL.md": "63b3a99115a28a5d68877a50ec9675074d4645a577fcc9b6a11c00ffae65da04"
+    }
+  }
+}

@@ -22,7 +22,7 @@ import logging
 from abc import ABC, abstractmethod
 from datetime import date
 from pathlib import Path
-from typing import Dict, Optional, Set
+from typing import Any, Dict, Optional, Set
 
 import pandas as pd
 
@@ -159,27 +159,53 @@ class SBRUProvider(UniverseProvider):
 
 class PITUniverseProvider(UniverseProvider):
     """
-    Phase 2: True Point-in-Time Universe.
+    Phase 2: Point-in-Time Universe Provider (PIT_V2).
 
-    Reads a listing/delisting CSV with columns:
+    Consumes a listing/delisting CSV (or DataFrame) with required columns:
         symbol, listed_date, delisted_date (NaT if still active)
+    and optional verifiable liquidation metadata columns:
+        last_executable_date, last_executable_close, binance_status,
+        terminal_price_verified, terminal_price_source, has_local_raw, unresolved_flag
 
-    Each call to eligible_symbols(t) returns only symbols that were actually
-    tradeable on Binance at time t, using the recorded listing/delisting dates.
-
-    This eliminates survivorship bias but requires a seeded listing history.
+    Each call to eligible_symbols(t) returns only symbols eligible for signal
+    evaluation/entry at close of date t: listed_date <= t < delisted_date
+    (excluding symbols without local data when `has_local_raw` is tracked).
     """
 
     universe_type: str = "PIT_V2"
 
-    def __init__(self, listing_csv: Optional[Path] = None):
+    def __init__(self, listing_csv: Optional[Path] = None, records_df: Optional[pd.DataFrame] = None):
         self._records: Optional[pd.DataFrame] = None
+        self._records_by_symbol: Dict[str, Dict[str, Any]] = {}
         if listing_csv is not None:
             self._load(listing_csv)
+        elif records_df is not None:
+            self._set_records(records_df)
+
+    def _set_records(self, df: pd.DataFrame) -> None:
+        normalized = df.copy()
+        for col in ("listed_date", "delisted_date", "last_executable_date"):
+            if col in normalized.columns:
+                normalized[col] = pd.to_datetime(normalized[col], errors="coerce")
+        if "has_local_raw" not in normalized.columns:
+            normalized["has_local_raw"] = True
+        if "terminal_price_verified" not in normalized.columns:
+            normalized["terminal_price_verified"] = False
+        if "unresolved_flag" not in normalized.columns:
+            normalized["unresolved_flag"] = False
+        self._records = normalized
+        self._records_by_symbol = {
+            str(row["symbol"]): row.to_dict()
+            for _, row in normalized.iterrows()
+        }
 
     def _load(self, path: Path) -> None:
-        df = pd.read_csv(path, parse_dates=["listed_date", "delisted_date"])
-        self._records = df
+        df = pd.read_csv(path)
+        self._set_records(df)
+
+    @classmethod
+    def from_records(cls, records_df: pd.DataFrame) -> "PITUniverseProvider":
+        return cls(records_df=records_df)
 
     def eligible_symbols(self, as_of_date: date) -> Set[str]:
         if self._records is None:
@@ -187,8 +213,10 @@ class PITUniverseProvider(UniverseProvider):
                 "PITUniverseProvider: listing CSV not loaded. "
                 "Provide a listing_csv path to __init__."
             )
-        ts = pd.Timestamp(as_of_date)
+        ts = pd.Timestamp(as_of_date).tz_localize(None)
         mask = (
+            self._records["has_local_raw"].astype(bool) &
+            self._records["listed_date"].notna() &
             (self._records["listed_date"] <= ts) &
             (self._records["delisted_date"].isna() |
              (self._records["delisted_date"] > ts))
@@ -199,3 +227,71 @@ class PITUniverseProvider(UniverseProvider):
         if self._records is None:
             return frozenset()
         return frozenset(self._records["symbol"].tolist())
+
+    def unresolved_symbols(self) -> Set[str]:
+        if self._records is None:
+            return frozenset()
+        mask = self._records["unresolved_flag"].astype(bool)
+        return frozenset(self._records.loc[mask, "symbol"].tolist())
+
+    def terminal_info(self, symbol: str) -> Optional[Dict[str, Any]]:
+        return self._records_by_symbol.get(symbol)
+
+    def resolve_exit(
+        self,
+        symbol: str,
+        target_exit_date: date,
+        target_bar_close: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        """
+        Resolves the exit observation for a position whose horizon targets
+        `target_exit_date` without silently dropping delisted holdings or
+        fabricating terminal returns.
+        """
+        rec = self._records_by_symbol.get(symbol)
+        if rec is None:
+            return {
+                "exit_date": None,
+                "exit_price": float("nan"),
+                "exit_status": "UNRESOLVED_UNKNOWN_SYMBOL",
+                "resolved": False,
+            }
+
+        delist_ts = rec.get("delisted_date")
+        has_delist = pd.notna(delist_ts)
+        exit_ts = pd.Timestamp(target_exit_date).tz_localize(None)
+
+        if target_bar_close is not None and (not has_delist or exit_ts <= delist_ts):
+            return {
+                "exit_date": target_exit_date,
+                "exit_price": float(target_bar_close),
+                "exit_status": "NORMAL",
+                "resolved": True,
+            }
+
+        if has_delist and exit_ts > delist_ts:
+            verified = bool(rec.get("terminal_price_verified", False))
+            term_price = rec.get("last_executable_close")
+            term_dt = rec.get("last_executable_date")
+            if pd.isna(term_dt):
+                term_dt = delist_ts
+            if verified and term_price is not None and pd.notna(term_price):
+                return {
+                    "exit_date": pd.Timestamp(term_dt).date(),
+                    "exit_price": float(term_price),
+                    "exit_status": "TERMINAL_LIQUIDATION_VERIFIED",
+                    "resolved": True,
+                }
+            return {
+                "exit_date": None,
+                "exit_price": float("nan"),
+                "exit_status": "UNRESOLVED_TERMINAL_PRICE",
+                "resolved": False,
+            }
+
+        return {
+            "exit_date": None,
+            "exit_price": float("nan"),
+            "exit_status": "HORIZON_EDGE",
+            "resolved": True,
+        }
