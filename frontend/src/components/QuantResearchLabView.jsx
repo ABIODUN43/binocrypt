@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatPrice } from '../utils/formatters';
 import { 
   FlaskConical, 
   Layers, 
@@ -901,7 +902,7 @@ export default function QuantResearchLabView({ selectedSymbol = 'ARB/USDT' }) {
                             {asset.symbol}
                             {idx === 0 && <span className="px-1.5 py-0.2 rounded text-[9px] bg-amber-500/20 text-amber-400 font-normal">TOP PICK</span>}
                           </td>
-                          <td className="py-3 px-4 text-right text-slate-200">${asset.price.toFixed(asset.price < 1 ? 4 : 2)}</td>
+                          <td className="py-3 px-4 text-right text-slate-200">${formatPrice(asset.price)}</td>
                           <td className="py-3 px-4 font-sans">
                             <span className={`px-2 py-0.5 text-[10px] rounded font-semibold ${
                               asset.dominant_regime === 'BEAR' ? 'bg-rose-500/20 text-rose-400' :

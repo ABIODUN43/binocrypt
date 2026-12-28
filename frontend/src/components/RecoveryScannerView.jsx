@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { formatPrice } from '../utils/formatters';
 import { Compass, RefreshCw, ArrowRight, ShieldAlert, Sparkles, TrendingUp, Filter } from 'lucide-react';
 
 export default function RecoveryScannerView({ onSelectCoin, onNavigateToSetup }) {
@@ -110,7 +111,7 @@ export default function RecoveryScannerView({ onSelectCoin, onNavigateToSetup })
 
                       {/* Price */}
                       <td className="py-3 px-4 font-semibold text-gray-200">
-                        ${opp.price < 1 ? opp.price.toFixed(4) : opp.price.toFixed(2)}
+                        ${formatPrice(opp.price)}
                       </td>
 
                       {/* Exhaustion Score */}

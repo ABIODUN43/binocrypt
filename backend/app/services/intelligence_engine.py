@@ -8,6 +8,7 @@ from .market_data import market_data
 from .features import feature_engine
 from .market_structure import market_structure_analyzer
 from .regime import regime_engine
+from ..core.price_precision import round_price
 from ..models.schemas import (
     RegimeProbabilities,
     BearExhaustionScore,
@@ -431,9 +432,9 @@ class MarketIntelligenceEngine:
             ret_max = round(drift + sigma * 1.3, 1)
 
             # Scenario price levels
-            bear_price = round(current_price * (1.0 + ret_min / 100.0), 4 if current_price < 1 else 2)
-            base_price = round(current_price * (1.0 + drift / 100.0), 4 if current_price < 1 else 2)
-            bull_price = round(current_price * (1.0 + ret_max / 100.0), 4 if current_price < 1 else 2)
+            bear_price = round_price(current_price * (1.0 + ret_min / 100.0), current_price)
+            base_price = round_price(current_price * (1.0 + drift / 100.0), current_price)
+            bull_price = round_price(current_price * (1.0 + ret_max / 100.0), current_price)
 
             # Probabilities for this horizon
             bull_p = round(min(88.0, max(12.0, 50.0 + drift * 1.5)), 1)

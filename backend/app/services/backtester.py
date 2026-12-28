@@ -4,6 +4,7 @@ from typing import List, Dict, Any
 from datetime import datetime, timezone
 from ..models.schemas import BacktestResult, BacktestTrade
 from ..core.config import settings
+from ..core.price_precision import round_price
 from .features import feature_engine
 from .market_structure import market_structure_analyzer
 
@@ -68,11 +69,11 @@ class QuantitativeBacktester:
                         entry_time=entry_time,
                         exit_time=next_bar_time,
                         symbol=symbol,
-                        entry_price=round(entry_price, 4),
-                        exit_price=round(exit_price, 4),
-                        stop_loss=round(stop_loss, 4),
-                        tp1=round(tp1, 4),
-                        tp2=round(tp2, 4),
+                        entry_price=round_price(entry_price, entry_price),
+                        exit_price=round_price(exit_price, entry_price),
+                        stop_loss=round_price(stop_loss, entry_price),
+                        tp1=round_price(tp1, entry_price),
+                        tp2=round_price(tp2, entry_price),
                         exit_reason="STOP_LOSS",
                         pnl_usd=round(gross_pnl, 2),
                         pnl_pct=round(pnl_pct, 2),
@@ -96,11 +97,11 @@ class QuantitativeBacktester:
                         entry_time=entry_time,
                         exit_time=next_bar_time,
                         symbol=symbol,
-                        entry_price=round(entry_price, 4),
-                        exit_price=round(exit_price, 4),
-                        stop_loss=round(stop_loss, 4),
-                        tp1=round(tp1, 4),
-                        tp2=round(tp2, 4),
+                        entry_price=round_price(entry_price, entry_price),
+                        exit_price=round_price(exit_price, entry_price),
+                        stop_loss=round_price(stop_loss, entry_price),
+                        tp1=round_price(tp1, entry_price),
+                        tp2=round_price(tp2, entry_price),
                         exit_reason="TAKE_PROFIT",
                         pnl_usd=round(gross_pnl, 2),
                         pnl_pct=round(pnl_pct, 2),

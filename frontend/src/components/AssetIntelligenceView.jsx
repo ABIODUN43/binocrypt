@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { formatPrice } from '../utils/formatters';
 import RegimeProbabilityGauge from './RegimeProbabilityGauge';
 import BearExhaustionGauge from './BearExhaustionGauge';
 import MultiHorizonForecastTable from './MultiHorizonForecastTable';
@@ -86,7 +87,7 @@ export default function AssetIntelligenceView({
             </div>
             <div className="flex items-center gap-3 text-xs font-mono mt-0.5">
               <span className="text-gray-200 font-bold">
-                ${intelligence?.price < 1 ? intelligence?.price.toFixed(4) : intelligence?.price.toFixed(2)}
+                ${formatPrice(intelligence?.price)}
               </span>
               <span className={intelligence?.change_24h >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
                 {intelligence?.change_24h >= 0 ? '+' : ''}{intelligence?.change_24h?.toFixed(2)}% (24h)

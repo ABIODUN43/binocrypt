@@ -5,6 +5,7 @@ import math
 import random
 from typing import List, Dict, Any, Optional
 from ..core.config import settings
+from ..core.price_precision import round_price
 
 BENCHMARK_DEFAULTS = {
     "BTCUSDT": {"price": 76100.0, "change": 1.25, "vol": 850_000_000.0, "high": 76800.0, "low": 75200.0},
@@ -344,7 +345,7 @@ class MarketDataService:
             high_p = max(open_p, close_p) * (1.0 + random.random() * 0.008)
             low_p = min(open_p, close_p) * (1.0 - random.random() * 0.008)
             vol = vol_base * (0.8 + random.random() * 0.5)
-            candles.append([t, round(open_p, 4), round(high_p, 4), round(low_p, 4), round(close_p, 4), round(vol, 2)])
+            candles.append([t, round_price(open_p, target_price), round_price(high_p, target_price), round_price(low_p, target_price), round_price(close_p, target_price), round(vol, 2)])
             curr = close_p
 
         # Pin last close to target price

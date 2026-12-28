@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatPrice } from '../utils/formatters';
 import { 
   Crosshair, 
   ShieldAlert, 
@@ -114,10 +115,10 @@ export default function SetupSpotlightCard({
             <ArrowUpRight className="w-3 h-3 text-blue-400" />
           </div>
           <div className="font-mono-nums font-bold text-sm text-blue-400 mt-1">
-            ${setup.current_price < 1 ? setup.entry_zone_min.toFixed(4) : setup.entry_zone_min.toFixed(2)}
+            ${formatPrice(setup.entry_zone_min, setup.current_price)}
           </div>
           <div className="text-[10px] text-gray-500 font-mono">
-            to ${setup.current_price < 1 ? setup.entry_zone_max.toFixed(4) : setup.entry_zone_max.toFixed(2)}
+            to ${formatPrice(setup.entry_zone_max, setup.current_price)}
           </div>
         </div>
 
@@ -128,7 +129,7 @@ export default function SetupSpotlightCard({
             <ShieldAlert className="w-3 h-3 text-rose-400" />
           </div>
           <div className="font-mono-nums font-bold text-sm text-rose-400 mt-1">
-            ${setup.current_price < 1 ? setup.stop_loss.toFixed(4) : setup.stop_loss.toFixed(2)}
+            ${formatPrice(setup.stop_loss, setup.current_price)}
           </div>
           <div className="text-[10px] text-rose-500/80 font-mono">
             -{setup.stop_distance_pct}% from entry
@@ -142,7 +143,7 @@ export default function SetupSpotlightCard({
             <Target className="w-3 h-3 text-emerald-400" />
           </div>
           <div className="font-mono-nums font-bold text-sm text-emerald-400 mt-1">
-            ${setup.current_price < 1 ? setup.tp1.toFixed(4) : setup.tp1.toFixed(2)}
+            ${formatPrice(setup.tp1, setup.current_price)}
           </div>
           <div className="text-[10px] text-emerald-500/80 font-mono">
             1 : {setup.risk_reward} R:R (Move SL to BE)
@@ -156,7 +157,7 @@ export default function SetupSpotlightCard({
             <Target className="w-3 h-3 text-cyan-400" />
           </div>
           <div className="font-mono-nums font-bold text-sm text-cyan-400 mt-1">
-            ${setup.current_price < 1 ? setup.tp2.toFixed(4) : setup.tp2.toFixed(2)}
+            ${formatPrice(setup.tp2, setup.current_price)}
           </div>
           <div className="text-[10px] text-cyan-500/80 font-mono">
             1 : {(setup.risk_reward * 1.6).toFixed(1)} Runner

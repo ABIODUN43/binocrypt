@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { formatPrice } from '../utils/formatters';
 import { 
   ShieldAlert, 
   RefreshCw, 
@@ -357,10 +358,10 @@ export default function BottomIntelligenceView({
                   </span>
                 </div>
                 <div className="mt-2 text-xl font-bold font-mono text-emerald-400">
-                  ${data.bottom_zone.potential_bottom_low.toFixed(4)}
+                  ${formatPrice(data.bottom_zone.potential_bottom_low, data.current_price)}
                 </div>
                 <div className="text-[11px] text-gray-400 font-mono mt-0.5">
-                  Envelope: {data.bottom_zone.bottom_zone_summary}
+                  Envelope: ${formatPrice(data.bottom_zone.potential_bottom_low, data.current_price)} - ${formatPrice(data.bottom_zone.potential_bottom_high, data.current_price)}
                 </div>
               </div>
               <div className="mt-3 text-[11px] font-mono flex items-center justify-between pt-2 border-t border-gray-800/60">
@@ -406,7 +407,7 @@ export default function BottomIntelligenceView({
                   </span>
                 </div>
                 <div className="mt-2 text-xl font-bold font-mono text-rose-400">
-                  ${data.bottom_zone.invalidation_price.toFixed(4)}
+                  ${formatPrice(data.bottom_zone.invalidation_price, data.current_price)}
                 </div>
                 <div className="text-[11px] text-gray-400 font-mono mt-0.5">
                   Distance: -{data.bottom_zone.dist_to_invalidation_pct}% from current
@@ -432,7 +433,7 @@ export default function BottomIntelligenceView({
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-gray-400">
-                  Spot: <span className="text-white font-bold">${data.current_price.toFixed(4)}</span>
+                  Spot: <span className="text-white font-bold">${formatPrice(data.current_price)}</span>
                 </span>
               </div>
 
@@ -444,7 +445,7 @@ export default function BottomIntelligenceView({
                   <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
                     <Target className="w-3.5 h-3.5" /> TP2 Target (Structural Swing High)
                   </span>
-                  <span className="text-emerald-300 font-bold">${data.execution_setup.tp2_price.toFixed(4)} (+{((data.execution_setup.tp2_price - data.current_price)/data.current_price * 100).toFixed(1)}%)</span>
+                  <span className="text-emerald-300 font-bold">${formatPrice(data.execution_setup.tp2_price, data.current_price)} (+{((data.execution_setup.tp2_price - data.current_price)/data.current_price * 100).toFixed(1)}%)</span>
                 </div>
 
                 {/* Take Profit 1 */}
@@ -452,7 +453,7 @@ export default function BottomIntelligenceView({
                   <span className="text-emerald-300 font-semibold flex items-center gap-1.5">
                     <Target className="w-3.5 h-3.5" /> TP1 Target (1.8x Risk)
                   </span>
-                  <span className="text-emerald-300 font-bold">${data.execution_setup.tp1_price.toFixed(4)} (+{((data.execution_setup.tp1_price - data.current_price)/data.current_price * 100).toFixed(1)}%)</span>
+                  <span className="text-emerald-300 font-bold">${formatPrice(data.execution_setup.tp1_price, data.current_price)} (+{((data.execution_setup.tp1_price - data.current_price)/data.current_price * 100).toFixed(1)}%)</span>
                 </div>
 
                 {/* 1H EMA20 Resistance */}
@@ -460,7 +461,7 @@ export default function BottomIntelligenceView({
                   <span className="text-blue-300 flex items-center gap-1.5">
                     <TrendingUp className="w-3.5 h-3.5" /> 1H EMA20 Trend Barrier
                   </span>
-                  <span className="text-blue-300 font-bold">${data.features_summary.ema20_1h.toFixed(4)} ({data.features_summary.dist_to_ema20_pct > 0 ? '+' : ''}{data.features_summary.dist_to_ema20_pct}%)</span>
+                  <span className="text-blue-300 font-bold">${formatPrice(data.features_summary.ema20_1h, data.current_price)} ({data.features_summary.dist_to_ema20_pct > 0 ? '+' : ''}{data.features_summary.dist_to_ema20_pct}%)</span>
                 </div>
 
                 {/* Current Price Marker */}
@@ -469,7 +470,7 @@ export default function BottomIntelligenceView({
                     <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
                     LIVE SPOT PRICE
                   </span>
-                  <span className="text-white font-bold text-sm">${data.current_price.toFixed(4)}</span>
+                  <span className="text-white font-bold text-sm">${formatPrice(data.current_price)}</span>
                 </div>
 
                 {/* Potential Floor Support */}
@@ -477,7 +478,7 @@ export default function BottomIntelligenceView({
                   <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
                     <Compass className="w-3.5 h-3.5" /> Estimated Potential Floor (L_pivot)
                   </span>
-                  <span className="text-emerald-400 font-bold">${data.bottom_zone.potential_bottom_low.toFixed(4)}</span>
+                  <span className="text-emerald-400 font-bold">${formatPrice(data.bottom_zone.potential_bottom_low, data.current_price)}</span>
                 </div>
 
                 {/* Structural Invalidation Stop */}
@@ -485,7 +486,7 @@ export default function BottomIntelligenceView({
                   <span className="text-rose-400 font-semibold flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" /> Hard Invalidation Stop (Breakdown Level)
                   </span>
-                  <span className="text-rose-400 font-bold">${data.bottom_zone.invalidation_price.toFixed(4)} (-{data.bottom_zone.dist_to_invalidation_pct}%)</span>
+                  <span className="text-rose-400 font-bold">${formatPrice(data.bottom_zone.invalidation_price, data.current_price)} (-{data.bottom_zone.dist_to_invalidation_pct}%)</span>
                 </div>
               </div>
 
@@ -539,7 +540,7 @@ export default function BottomIntelligenceView({
                       <span>TARGET REACHED BEFORE ENTRY — ORDER BLOCKED</span>
                     </div>
                     <p className="text-[11px] leading-relaxed text-rose-200/90 font-sans">
-                      Live market price (<strong>${data.current_price?.toFixed(4)}</strong>) has reached or exceeded TP1 target (<strong>${data.execution_setup?.tp1_price?.toFixed(4)}</strong>). The original swing opportunity is closed. Under causal risk governance, chasing past target is strictly forbidden.
+                      Live market price (<strong>${formatPrice(data.current_price)}</strong>) has reached or exceeded TP1 target (<strong>${formatPrice(data.execution_setup?.tp1_price, data.current_price)}</strong>). The original swing opportunity is closed. Under causal risk governance, chasing past target is strictly forbidden.
                     </p>
                   </div>
                 )}
@@ -551,7 +552,7 @@ export default function BottomIntelligenceView({
                       <span>MISSED ENTRY — RUNAWAY PRICE ABOVE ZONE</span>
                     </div>
                     <p className="text-[11px] leading-relaxed text-amber-200/90 font-sans">
-                      Current price (<strong>${data.current_price?.toFixed(4)}</strong>) has moved beyond the safe entry boundary (<strong>${data.execution_setup?.entry_zone_max?.toFixed(4)}</strong>). Entering now degrades the risk-to-reward ratio ({data.execution_setup?.live_rr ? `live 1:${data.execution_setup.live_rr}` : 'impaired'}). Wait for a pullback into the confirmed zone.
+                      Current price (<strong>${formatPrice(data.current_price)}</strong>) has moved beyond the safe entry boundary (<strong>${formatPrice(data.execution_setup?.entry_zone_max, data.current_price)}</strong>). Entering now degrades the risk-to-reward ratio ({data.execution_setup?.live_rr ? `live 1:${data.execution_setup.live_rr}` : 'impaired'}). Wait for a pullback into the confirmed zone.
                     </p>
                   </div>
                 )}
@@ -593,11 +594,11 @@ export default function BottomIntelligenceView({
                   <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gray-800/80 text-[11px]">
                     <div>
                       <span className="text-gray-500">Entry Zone:</span>
-                      <div className="text-white font-bold">${data.execution_setup.entry_zone_min.toFixed(4)} - ${data.execution_setup.entry_zone_max.toFixed(4)}</div>
+                      <div className="text-white font-bold">${formatPrice(data.execution_setup.entry_zone_min, data.current_price)} - ${formatPrice(data.execution_setup.entry_zone_max, data.current_price)}</div>
                     </div>
                     <div>
                       <span className="text-gray-500">Live Spot Price:</span>
-                      <div className="text-emerald-400 font-bold">${data.current_price.toFixed(4)}</div>
+                      <div className="text-emerald-400 font-bold">${formatPrice(data.current_price)}</div>
                     </div>
                     <div>
                       <span className="text-gray-500">Stop Distance:</span>
@@ -605,7 +606,7 @@ export default function BottomIntelligenceView({
                     </div>
                     <div>
                       <span className="text-gray-500">TP1 Target:</span>
-                      <div className="text-emerald-400 font-bold">${data.execution_setup.tp1_price.toFixed(4)}</div>
+                      <div className="text-emerald-400 font-bold">${formatPrice(data.execution_setup.tp1_price, data.current_price)}</div>
                     </div>
                     <div>
                       <span className="text-gray-500">Original R/R:</span>
@@ -755,11 +756,11 @@ export default function BottomIntelligenceView({
                     </div>
                     <div className="flex justify-between text-gray-400">
                       <span>Target Price (+{barrier.upside_target_pct}%):</span>
-                      <span className="text-emerald-400 font-bold">${barrier.target_price.toFixed(4)}</span>
+                      <span className="text-emerald-400 font-bold">${formatPrice(barrier.target_price, data.current_price)}</span>
                     </div>
                     <div className="flex justify-between text-gray-400">
                       <span>Stop Price (-{barrier.downside_stop_pct}%):</span>
-                      <span className="text-rose-400 font-bold">${barrier.stop_price.toFixed(4)}</span>
+                      <span className="text-rose-400 font-bold">${formatPrice(barrier.stop_price, data.current_price)}</span>
                     </div>
                     <div className="flex justify-between text-gray-400">
                       <span>Risk/Reward:</span>
@@ -853,7 +854,7 @@ export default function BottomIntelligenceView({
                       {item.display_symbol}
                     </td>
                     <td className="py-3 px-4 font-mono font-medium text-gray-200">
-                      ${item.current_price.toFixed(4)}
+                      ${formatPrice(item.current_price)}
                     </td>
                     <td className="py-3 px-4">
                       {getStateBadge(item.state, item.state_label)}
@@ -904,7 +905,7 @@ export default function BottomIntelligenceView({
                       </span>
                     </td>
                     <td className="py-3 px-4 text-emerald-400 font-bold">
-                      ${item.potential_floor.toFixed(4)}
+                      ${formatPrice(item.potential_floor, item.current_price)}
                     </td>
                     <td className="py-3 px-4 font-medium text-gray-300">
                       {item.dist_to_floor_pct > 0 ? '+' : ''}{item.dist_to_floor_pct}%

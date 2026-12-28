@@ -99,13 +99,41 @@ class FeatureExtractor:
         tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
         return tr.rolling(window=period, min_periods=period).mean()
 
+    @staticmethod
+    def _compute_aligned_benchmark_returns(
+        timestamps: pd.Series,
+        bench_klines: Optional[List[List[Any]]],
+    ) -> Tuple[Optional[pd.Series], Optional[pd.Series]]:
+        """
+        Compute causal 7d/14d benchmark returns on the benchmark's own sorted
+        timestamp index and map them point-in-time onto `timestamps`.
+        """
+        if not bench_klines:
+            return None, None
+        bench_df = pd.DataFrame({
+            "timestamp": [int(k[0]) for k in bench_klines],
+            "close": [float(k[4]) for k in bench_klines],
+        }).drop_duplicates(subset=["timestamp"]).sort_values("timestamp")
+        if bench_df.empty:
+            return None, None
+        bench_close = bench_df["close"]
+        bench_df["ret_7d"] = (bench_close - bench_close.shift(7)) / (bench_close.shift(7) + 1e-9)
+        bench_df["ret_14d"] = (bench_close - bench_close.shift(14)) / (bench_close.shift(14) + 1e-9)
+        ts_int = pd.Series(timestamps, dtype="int64")
+        aligned_7d = ts_int.map(bench_df.set_index("timestamp")["ret_7d"])
+        aligned_14d = ts_int.map(bench_df.set_index("timestamp")["ret_14d"])
+        if aligned_7d.notna().sum() == 0 and aligned_14d.notna().sum() == 0:
+            return None, None
+        return aligned_7d, aligned_14d
+
     @classmethod
     def extract_features(
         cls,
         klines: List[List[Any]],
         btc_klines: Optional[List[List[Any]]] = None,
         eth_klines: Optional[List[List[Any]]] = None,
-        breadth_ratio: float = 0.50
+        breadth_ratio: float = 0.50,
+        breadth_series: Optional[pd.Series] = None,
     ) -> pd.DataFrame:
         """
         Extracts full set of 20+ quantitative features from historical klines.
@@ -212,27 +240,28 @@ class FeatureExtractor:
         local_low_20  = low.rolling(3, center=False).min()
 
         def _swing_counts(series: pd.Series, window: int = 20) -> tuple:
-            """Count lower-lows, higher-lows, lower-highs, higher-highs in rolling window."""
+            """Count negative steps, positive steps, and signed trend persistence."""
             n = len(series)
-            ll = hh = lh = hl = trend = np.zeros(n)
+            neg_cnt = np.zeros(n)
+            pos_cnt = np.zeros(n)
+            trend = np.zeros(n)
             for i in range(window, n):
                 w = series.iloc[i - window:i].values
                 diffs = np.diff(w)
-                ll[i] = float(np.sum(diffs < 0))
-                hh[i] = float(np.sum(diffs > 0))
-                lh[i] = float(np.sum(diffs < 0))   # for highs
-                hl[i] = float(np.sum(diffs > 0))   # for lows
+                neg_cnt[i] = float(np.sum(diffs < 0))
+                pos_cnt[i] = float(np.sum(diffs > 0))
                 trend[i] = float(np.mean(np.sign(diffs)))
-            return ll, hh, lh, hl, trend
+            return neg_cnt, pos_cnt, neg_cnt, pos_cnt, trend
 
-        ll_c, hh_c, _, _, _ = _swing_counts(close, window=20)
-        _, _, lh_h, hl_h, trend_p = _swing_counts(local_high_20, window=20)
+        _, _, _, _, trend_c = _swing_counts(close, window=20)
+        lh_h, hh_h, _, _, _ = _swing_counts(local_high_20, window=20)
+        ll_l, hl_l, _, _, _ = _swing_counts(local_low_20, window=20)
 
-        feat["lower_low_count_20d"]   = pd.Series(ll_c, index=df.index)
-        feat["higher_high_count_20d"] = pd.Series(hh_c, index=df.index)
+        feat["lower_low_count_20d"]   = pd.Series(ll_l, index=df.index)
+        feat["higher_high_count_20d"] = pd.Series(hh_h, index=df.index)
         feat["lower_high_count_20d"]  = pd.Series(lh_h, index=df.index)
-        feat["higher_low_count_20d"]  = pd.Series(hl_h, index=df.index)
-        feat["trend_persistence_20d"] = pd.Series(trend_p, index=df.index)
+        feat["higher_low_count_20d"]  = pd.Series(hl_l, index=df.index)
+        feat["trend_persistence_20d"] = pd.Series(trend_c, index=df.index)
 
         # --- 5e. Extended Momentum (BR-002) ---
         feat["mom_30d"] = (close - close.shift(30)) / (close.shift(30) + 1e-9)
@@ -293,29 +322,31 @@ class FeatureExtractor:
             raw=False
         )
 
-        # --- 6. Macro & Relative Context ---
-        if btc_klines and len(btc_klines) >= len(klines):
-            btc_closes = pd.Series([float(k[4]) for k in btc_klines[-len(klines):]], index=df.index)
-            btc_ret_7d  = (btc_closes - btc_closes.shift(7))  / (btc_closes.shift(7)  + 1e-9)
-            btc_ret_14d = (btc_closes - btc_closes.shift(14)) / (btc_closes.shift(14) + 1e-9)
-            feat["rel_strength_btc_7d"]  = feat["mom_7d"]  - btc_ret_7d
-            feat["rel_strength_btc_14d"] = feat["mom_14d"] - btc_ret_14d
+        # --- 6. Macro & Relative Context (timestamp-aligned, zero look-ahead) ---
+        btc_ret_7d, btc_ret_14d = cls._compute_aligned_benchmark_returns(df["timestamp"], btc_klines)
+        if btc_ret_7d is not None:
+            feat["rel_strength_btc_7d"]  = feat["mom_7d"]  - btc_ret_7d.values
+            feat["rel_strength_btc_14d"] = feat["mom_14d"] - btc_ret_14d.values
         else:
             feat["rel_strength_btc_7d"]  = feat["mom_7d"]  * 0.5
             feat["rel_strength_btc_14d"] = feat["mom_14d"] * 0.5
 
-        if eth_klines and len(eth_klines) >= len(klines):
-            eth_closes  = pd.Series([float(k[4]) for k in eth_klines[-len(klines):]], index=df.index)
-            eth_ret_7d  = (eth_closes - eth_closes.shift(7))  / (eth_closes.shift(7)  + 1e-9)
-            eth_ret_14d = (eth_closes - eth_closes.shift(14)) / (eth_closes.shift(14) + 1e-9)
-            feat["rel_strength_eth_7d"]  = feat["mom_7d"]  - eth_ret_7d
-            feat["rel_strength_eth_14d"] = feat["mom_14d"] - eth_ret_14d
+        eth_ret_7d, eth_ret_14d = cls._compute_aligned_benchmark_returns(df["timestamp"], eth_klines)
+        if eth_ret_7d is not None:
+            feat["rel_strength_eth_7d"]  = feat["mom_7d"]  - eth_ret_7d.values
+            feat["rel_strength_eth_14d"] = feat["mom_14d"] - eth_ret_14d.values
         else:
             feat["rel_strength_eth_7d"]  = feat["mom_7d"]  * 0.4
             feat["rel_strength_eth_14d"] = feat["mom_14d"] * 0.4
 
         # --- 7. Breadth Proxy ---
-        feat["market_breadth_proxy"] = float(breadth_ratio)
+        if breadth_series is not None:
+            breadth_map = breadth_series.copy()
+            breadth_map.index = pd.Index(breadth_map.index, dtype="int64")
+            mapped_breadth = pd.Series(df["timestamp"], dtype="int64").map(breadth_map)
+            feat["market_breadth_proxy"] = mapped_breadth.astype(float).values
+        else:
+            feat["market_breadth_proxy"] = float(breadth_ratio)
 
         # Clean fill — numeric only, preserve timestamp and close
         numeric_cols = [c for c in feat.columns if c not in ["timestamp", "close"]]

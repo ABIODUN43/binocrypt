@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 
 from ..core.config import settings
+from ..core.price_precision import round_price
 from ..models.schemas import PredictionRecord, PredictionAccuracySummary, AssetMarketIntelligence
 
 class PredictionTrackerService:
@@ -104,9 +105,9 @@ class PredictionTrackerService:
                         ex_s,
                         dec,
                         p_in,
-                        round(p_in * 0.92, 4),
-                        round(p_in * 1.05, 4),
-                        round(p_in * 1.15, 4),
+                        round_price(p_in * 0.92, p_in),
+                        round_price(p_in * 1.05, p_in),
+                        round_price(p_in * 1.15, p_in),
                         p_out,
                         ret,
                         1, # evaluated

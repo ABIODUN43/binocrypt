@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatPrice } from '../utils/formatters';
 import { Sparkles, ChevronRight, Eye, Play, Search, Filter } from 'lucide-react';
 
 export default function OpportunityTable({ 
@@ -128,7 +129,7 @@ export default function OpportunityTable({
                     {/* Price & 24h Change */}
                     <td className="py-3 px-4 font-mono-nums">
                       <div className="font-semibold text-gray-200">
-                        ${opp.price < 1 ? opp.price.toFixed(4) : opp.price.toFixed(2)}
+                        ${formatPrice(opp.price)}
                       </div>
                       <div className={`text-[11px] ${opp.change_24h >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                         {opp.change_24h >= 0 ? '+' : ''}{opp.change_24h.toFixed(2)}%

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatPrice } from '../utils/formatters';
 import { 
   DollarSign, 
   TrendingUp, 
@@ -149,22 +150,22 @@ export default function PaperPortfolioView({
                       <span className="ml-1.5 text-[10px] text-emerald-400 font-mono">SPOT</span>
                     </td>
                     <td className="py-3 px-3 text-gray-200">
-                      ${pos.entry_price < 1 ? pos.entry_price.toFixed(4) : pos.entry_price.toFixed(2)}
+                      ${formatPrice(pos.entry_price)}
                     </td>
                     <td className="py-3 px-3 text-white font-semibold">
-                      ${pos.current_price < 1 ? pos.current_price.toFixed(4) : pos.current_price.toFixed(2)}
+                      ${formatPrice(pos.current_price)}
                     </td>
                     <td className="py-3 px-3 text-gray-300">
                       ${pos.notional_usd.toFixed(2)}
                       <span className="text-[10px] text-gray-500 block">({pos.quantity} qty)</span>
                     </td>
                     <td className="py-3 px-3 text-rose-400 font-semibold">
-                      ${pos.stop_loss < 1 ? pos.stop_loss.toFixed(4) : pos.stop_loss.toFixed(2)}
+                      ${formatPrice(pos.stop_loss, pos.entry_price)}
                       {pos.tp1_hit && <span className="text-[10px] text-blue-400 block font-sans">Breakeven Secured</span>}
                     </td>
                     <td className="py-3 px-3 text-gray-300">
-                      <div className="text-emerald-400 font-medium">TP1: ${pos.tp1}</div>
-                      <div className="text-cyan-400 text-[10px]">TP2: ${pos.tp2}</div>
+                      <div className="text-emerald-400 font-medium">TP1: ${formatPrice(pos.tp1, pos.entry_price)}</div>
+                      <div className="text-cyan-400 text-[10px]">TP2: ${formatPrice(pos.tp2, pos.entry_price)}</div>
                     </td>
                     <td className="py-3 px-3 font-semibold">
                       <div className={pos.pnl_usd >= 0 ? "text-emerald-400" : "text-rose-400"}>
@@ -229,10 +230,10 @@ export default function PaperPortfolioView({
                       {t.symbol}
                     </td>
                     <td className="py-2.5 px-3 text-gray-300">
-                      ${t.entry_price < 1 ? t.entry_price.toFixed(4) : t.entry_price.toFixed(2)}
+                      ${formatPrice(t.entry_price)}
                     </td>
                     <td className="py-2.5 px-3 text-gray-300">
-                      ${t.exit_price ? (t.exit_price < 1 ? t.exit_price.toFixed(4) : t.exit_price.toFixed(2)) : 'N/A'}
+                      ${t.exit_price ? formatPrice(t.exit_price, t.entry_price) : 'N/A'}
                     </td>
                     <td className="py-2.5 px-3">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${

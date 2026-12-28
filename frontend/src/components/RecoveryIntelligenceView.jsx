@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { formatPrice } from '../utils/formatters';
 import { 
   Target, 
   Layers, 
@@ -297,16 +298,16 @@ export default function RecoveryIntelligenceView({
                   </span>
                 </div>
                 <div className="mt-2 text-xl font-bold font-mono text-cyan-400">
-                  ${data.candidate_entry.preferred.toFixed(4)}
+                  ${formatPrice(data.candidate_entry.preferred, data.current_price)}
                 </div>
                 <div className="text-[11px] text-gray-400 font-mono mt-0.5">
-                  Zone: ${data.candidate_entry.lower.toFixed(4)} - ${data.candidate_entry.upper.toFixed(4)}
+                  Zone: ${formatPrice(data.candidate_entry.lower, data.current_price)} - ${formatPrice(data.candidate_entry.upper, data.current_price)}
                 </div>
               </div>
               <div className="mt-3 text-[11px] font-mono flex items-center justify-between pt-2 border-t border-gray-800/60">
                 <span className="text-gray-400">Current Spot:</span>
                 <span className={`font-bold ${data.candidate_entry.is_current_price_in_zone ? 'text-emerald-400' : 'text-gray-300'}`}>
-                  ${data.current_price.toFixed(4)} ({data.candidate_entry.distance_from_current_pct > 0 ? '+' : ''}{data.candidate_entry.distance_from_current_pct}%)
+                  ${formatPrice(data.current_price)} ({data.candidate_entry.distance_from_current_pct > 0 ? '+' : ''}{data.candidate_entry.distance_from_current_pct}%)
                 </span>
               </div>
             </div>
@@ -348,7 +349,7 @@ export default function RecoveryIntelligenceView({
                   </span>
                 </div>
                 <div className="mt-2 text-xl font-bold font-mono text-rose-400">
-                  ${data.invalidation.price.toFixed(4)}
+                  ${formatPrice(data.invalidation.price, data.current_price)}
                 </div>
                 <div className="text-[11px] text-gray-400 font-mono mt-0.5">
                   Stop Distance: -{data.invalidation.distance_pct}% from spot
@@ -376,7 +377,7 @@ export default function RecoveryIntelligenceView({
                       14-Day Multi-Barrier Recovery Probability Matrix
                     </h3>
                     <p className="text-xs text-gray-400 mt-0.5">
-                      First-passage target-first probabilities conditioned on entry before invalidation ($S = ${data.invalidation.price.toFixed(4)}).
+                      First-passage target-first probabilities conditioned on entry before invalidation ($S = ${formatPrice(data.invalidation.price, data.current_price)}).
                     </p>
                   </div>
                   <span className="text-[10px] font-mono text-cyan-300 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800">
@@ -399,7 +400,7 @@ export default function RecoveryIntelligenceView({
                           }`}>
                             {tf.target_name} (+{tf.gain_pct}%)
                           </span>
-                          <span className="font-bold text-white">${tf.target.toFixed(4)}</span>
+                          <span className="font-bold text-white">${formatPrice(tf.target, data.current_price)}</span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-gray-400 text-[11px]">R:R 1:{tf.risk_reward_ratio}</span>
@@ -521,11 +522,11 @@ export default function RecoveryIntelligenceView({
                     </div>
                     <div>
                       <span className="text-gray-500">Preferred Entry:</span>
-                      <div className="text-white font-bold">${data.candidate_entry.preferred.toFixed(4)}</div>
+                      <div className="text-white font-bold">${formatPrice(data.candidate_entry.preferred, data.current_price)}</div>
                     </div>
                     <div>
                       <span className="text-gray-500">Entry Zone:</span>
-                      <div className="text-white font-bold">${data.candidate_entry.lower.toFixed(4)} - ${data.candidate_entry.upper.toFixed(4)}</div>
+                      <div className="text-white font-bold">${formatPrice(data.candidate_entry.lower, data.current_price)} - ${formatPrice(data.candidate_entry.upper, data.current_price)}</div>
                     </div>
                     <div>
                       <span className="text-gray-500">Distance to Spot:</span>
@@ -535,7 +536,7 @@ export default function RecoveryIntelligenceView({
                     </div>
                     <div>
                       <span className="text-gray-500">TP1 / Invalidation:</span>
-                      <div className="text-gray-200 font-bold">${data.target_forecasts[0]?.target.toFixed(4)} / ${data.invalidation.price.toFixed(4)}</div>
+                      <div className="text-gray-200 font-bold">${formatPrice(data.target_forecasts[0]?.target, data.current_price)} / ${formatPrice(data.invalidation.price, data.current_price)}</div>
                     </div>
                     <div>
                       <span className="text-gray-500">Net Expectancy:</span>
@@ -656,7 +657,7 @@ export default function RecoveryIntelligenceView({
                 </p>
               </div>
               <span className="text-[11px] font-mono text-gray-400 bg-gray-900 px-2.5 py-1 rounded border border-gray-800">
-                Current Spot: ${data.current_price.toFixed(4)}
+                Current Spot: ${formatPrice(data.current_price)}
               </span>
             </div>
 
@@ -690,7 +691,7 @@ export default function RecoveryIntelligenceView({
                     <div className="space-y-1.5 py-2 border-t border-b border-gray-800/80 text-[11px]">
                       <div className="flex justify-between">
                         <span className="text-gray-400">Entry Price:</span>
-                        <span className="font-bold text-cyan-300">${strat.entry_price.toFixed(4)}</span>
+                        <span className="font-bold text-cyan-300">${formatPrice(strat.entry_price, data.current_price)}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-400">Distance to Spot:</span>
@@ -782,7 +783,7 @@ export default function RecoveryIntelligenceView({
                       {item.display_symbol}
                     </td>
                     <td className="py-3 px-4 font-mono font-medium text-gray-200">
-                      ${item.current_price.toFixed(4)}
+                      ${formatPrice(item.current_price)}
                     </td>
                     <td className="py-3 px-4">
                       {getDecisionBadge(item.decision, item.decision_badge)}
@@ -797,7 +798,7 @@ export default function RecoveryIntelligenceView({
                       </span>
                     </td>
                     <td className="py-3 px-4 text-cyan-300 font-bold">
-                      ${item.preferred_entry.toFixed(4)}
+                      ${formatPrice(item.preferred_entry, item.current_price)}
                     </td>
                     <td className="py-3 px-4 font-medium text-gray-300">
                       {item.entry_distance_pct > 0 ? '+' : ''}{item.entry_distance_pct}%

@@ -1,0 +1,109 @@
+{
+  "stage": "BR-005.2 Stage 1 \u2014 Data and Feature-Store Repair",
+  "generated_at_utc": "2026-12-08T15:24:55.521374+00:00",
+  "dataset_id": "BR-005.2",
+  "feature_version": "FV2.0_BR005_2",
+  "label_version": "LV2.0_BR005_2",
+  "governance_status": "RESEARCH_ONLY",
+  "excluded_zero_trade_halt_bars": {
+    "KLAYUSDT": [
+      "2024-10-29",
+      "2024-10-30"
+    ]
+  },
+  "qa_checks": {
+    "n_feature_symbols": 88,
+    "n_total_observations": 88970,
+    "constant_columns": [],
+    "exact_duplicate_pairs": [],
+    "perfect_collinear_pairs_ge_0999999": [],
+    "high_collinearity_monitors_ge_099": [
+      {
+        "col1": "up_from_365d_low",
+        "col2": "dist_from_atl",
+        "abs_corr": 0.9999795079470115
+      }
+    ],
+    "nan_feature_columns": {},
+    "inf_feature_columns": {},
+    "duplicate_symbol_timestamp_keys": 0,
+    "timestamp_alignment_mismatches": [],
+    "btc_self_rel_strength_7d_max_abs": 0.0,
+    "future_contamination_max_abs_delta": 0.0,
+    "future_contamination_passed": true,
+    "warmup_lt_90d_rows": 7832,
+    "post_warmup_ge_90d_rows": 81138,
+    "market_breadth_summary": {
+      "min": 0.0,
+      "median": 0.22727272727272727,
+      "max": 1.0,
+      "std": 0.3604408932093154,
+      "nunique": 412
+    },
+    "rel_strength_vs_mom_correlations": {
+      "corr_rel_btc_7d_vs_mom_7d": 0.888792766565788,
+      "corr_rel_btc_14d_vs_mom_14d": 0.8977836678674873,
+      "corr_rel_eth_7d_vs_mom_7d": 0.7518298459380188,
+      "corr_rel_eth_14d_vs_mom_14d": 0.7773513434850553
+    },
+    "terminal_status_counts": {
+      "7d": {
+        "NORMAL": 88354,
+        "HORIZON_EDGE": 450,
+        "NOT_ENTRY_ELIGIBLE": 88,
+        "TERMINAL_LIQUIDATION_VERIFIED": 78
+      },
+      "14d": {
+        "NORMAL": 87738,
+        "HORIZON_EDGE": 975,
+        "TERMINAL_LIQUIDATION_VERIFIED": 169,
+        "NOT_ENTRY_ELIGIBLE": 88
+      },
+      "30d": {
+        "NORMAL": 86330,
+        "HORIZON_EDGE": 2175,
+        "TERMINAL_LIQUIDATION_VERIFIED": 377,
+        "NOT_ENTRY_ELIGIBLE": 88
+      }
+    },
+    "unresolved_universe_symbols": [
+      "APIUSDT",
+      "KASUSDT",
+      "NUUSDT"
+    ]
+  },
+  "before_after_comparison": {
+    "br002_total_rows": 88972,
+    "br005_2_total_rows": 88970,
+    "excluded_non_executable_bars": 2,
+    "br002_market_breadth_std": 0.0,
+    "br005_2_market_breadth_std": 0.3604408932093154,
+    "br002_corr_rel_btc_14d_vs_mom_14d": 1.0,
+    "br005_2_corr_rel_btc_14d_vs_mom_14d": 0.8977836678674873,
+    "br002_corr_rel_eth_14d_vs_mom_14d": 1.0,
+    "br005_2_corr_rel_eth_14d_vs_mom_14d": 0.7773513434850553,
+    "higher_low_count_20d_mean_before": -0.07415816211841927,
+    "higher_low_count_20d_mean_after": 6.356412273800157
+  },
+  "hashes": {
+    "code_sha256": {
+      "app\\research\\features.py": "1ef22b992054a903f70e905424ca09ba0f1948666c02517bdbcd107f515dd5f9",
+      "app\\research\\universe\\providers.py": "ce5c5b38b86c7f7870ad3a141ac2bf28d48c1063d079b71708f914189345da83",
+      "app\\research\\br005_2\\data_repair.py": "61174707f60acac9830a0ec2c9ba348611f46d4642589bc48d936250e34657a9"
+    },
+    "preserved_originals_sha256": {
+      "app\\research\\br005\\study_br005.py": "049fba1bf636e86397a632dcd21fa424601ad08855153182b6b176d8a11dbbc5",
+      "app\\research\\br005\\study_br005_1.py": "93630a5c07de9ce2acd87ace15291bfbd9f8f7edd3686aa13a37f25951b65b90",
+      "br005_full_results_raw.json": "5c870799d45194f643dbf60de6a46a744376c18fbd4554746edb14114589e379",
+      "br005_1_results_raw.json": "1525e17e5527572ee7bef3905c3a1bfd5dbc9730aee3154e880c4500e94e3662"
+    },
+    "raw_parquets_count": 88,
+    "raw_parquets_aggregate_sha256": "3a9e4ee0acc9cbf4d316ac60d90d029081b257039e098b60afc38285c7a3545a",
+    "br005_2_features_count": 88,
+    "br005_2_features_aggregate_sha256": "9943dcf36826a3874fd46830c0835a96d9d6c113e5e08f30bf85daaceaf09f53",
+    "br005_2_labels_count": 88,
+    "br005_2_labels_aggregate_sha256": "a9a735cc2c2c9753f577a7aec9394b346bd5b3b3b4c51622543cf48b8be15a9b",
+    "universe_pit_v2_sha256": "2a6c0c076be095e8a756b5fcc2136e81a9e99b1b5791117c14134aa354cf99eb",
+    "exchange_verification_sha256": "9b2f15ba730946ec6a953435bf23b15f4eeb60ab81243c206320145028f26861"
+  }
+}
